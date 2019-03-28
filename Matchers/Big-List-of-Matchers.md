@@ -1,0 +1,61 @@
+List of all planned matchers.
+Items checked off are implemented.
+
+- [X] eq
+- [X] ne
+- [X] be ==
+- [X] be !=
+- [X] be <
+- [X] be <=
+- [X] be >
+- [X] be >=
+- [X] be_within
+- [X] be_within.of
+- [X] be_close
+- [X] be_a
+- [X] contain
+- [X] have
+- [ ] contain_exactly
+- [ ] contain_exactly.in_order
+- [ ] contain_exactly.in_any_order
+- [ ] match_array
+- [ ] match_array.in_order
+- [ ] match_array.in_any_order
+- [X] start_with
+- [X] end_with
+- [X] be_empty
+- [X] have_key
+- [X] have_value
+- [ ] all
+- [ ] all_satisfy
+- [X] be
+- [X] be(===)
+- [X] be_true
+- [X] be_truthy
+- [X] be_false
+- [X] be_falsey
+- [X] be_nil
+- [X] raise_error
+- [ ] yield_control
+- [ ] yield_control.times
+- [ ] yield_with_args
+- [ ] yield_with_args.times
+- [ ] yield_with_no_args
+- [ ] yield_with_no_args.times
+- [ ] yield_successive_args
+- [ ] output
+- [ ] output.to_stdout
+- [ ] output.to_stderr
+- [ ] exist
+- [X] match
+- [ ] satisfy
+- [ ] change
+- [ ] change.by
+- [ ] change.from
+- [ ] change.from.to
+- [ ] change.to
+- [ ] change.by_at_least
+- [ ] change.by_at_most
+- [X] have_attributes
+- [ ] and
+- [ ] or
