@@ -1,6 +1,3 @@
-Getting Started
-===============
-
 Update your `shard.yml` file to include Spectator.
 
 ```yaml
