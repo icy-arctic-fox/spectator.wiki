@@ -1,6 +1,8 @@
 The comparison matchers check if values relative to one another.
 For instance: less than, greater than, or within a range.
 
+[be_lt](#be_lt) | [be_le](#be_le) | [be_gt](#be_gt) | [be_ge](#be_ge) | [be_within](#be_within-enumerable) | [be_within](#be_within-range) | [be_close](#be_close)
+
 ## be_lt
 
 Checks if a value is less than some other value.
@@ -216,7 +218,7 @@ expect(pi_estimate).to be_within(0.0001).of(3.1415)
 ## be_close
 
 Checks if a value is within a tolerable range of what is expected.
-This is functionally identical to the be_within (range) matcher.
+This is functionally identical to the [be_within](#be-within-range) matcher.
 
 ### Syntax
 
