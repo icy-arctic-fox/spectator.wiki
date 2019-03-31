@@ -5,13 +5,13 @@ Items checked off are implemented.
 - [X] [ne](Matchers/Equality-Matchers#ne)
 - [X] [be ==](Matchers/Equality-Matchers#be-)
 - [X] [be !=](Matchers/Equality-Matchers#be--1)
-- [X] be <
-- [X] be <=
-- [X] be >
-- [X] be >=
-- [X] be_within
-- [X] be_within.of
-- [X] be_close
+- [X] [be_lt, be <](Matchers/Comparison-Matchers#be_lt)
+- [X] [be_le, be <=](Matchers/Comparison-Matchers#be_le)
+- [X] [be_gt, be >](Matchers/Comparison-Matchers#be_gt)
+- [X] [be_ge, be >=](Matchers/Comparison-Matchers#be_ge)
+- [X] [be_within (enumerable)](Matchers/Comparison-Matchers#be_within-enumerable)
+- [X] [be_within (range)](Matchers/Comparison-Matchers#be_within-range)
+- [X] [be_close](Matchers/Comparison-Matchers#be_close)
 - [X] be_a
 - [X] respond_to
 - [X] contain
