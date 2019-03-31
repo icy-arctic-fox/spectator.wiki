@@ -46,7 +46,38 @@ expect(actual).to ne("foo") # false
 
 ## be
 
+Tests whether some value semantically equals another.
+The `===` operator is used for this check.
+This can test the behavior of a "when" condition in a case block.
 
+### Syntax
+
+```crystal
+be(EXPECTED)
+```
+
+where `EXPECTED` is the desired "thing."
+
+### Examples
+
+```crystal
+tuple = {1, "foo"}
+expect(tuple).to be({Int32, String}) # true
+```
+
+There are other possible usages,
+but these have other recommended matchers.
+
+```crystal
+expect("foo").to be("foo")
+expect("foo").to eq("foo") # recommended
+
+expect("bar").to be(/bar/)
+expect("bar").to match(/bar/) # recommended
+
+expect(5).to be(Int32)
+expect(5).to be_a(Int32) # recommended
+```
 
 ## be ==
 
