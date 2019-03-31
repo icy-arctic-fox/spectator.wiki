@@ -1,6 +1,8 @@
 Equality matchers deal with testing whether two things are the same.
 Equality can be checked in multiple ways, hence why Crystal has multiple equality methods.
 
+[eq](#eq) | [ne](#ne) | [be](#be) | [be ==](#be-) | [be !=](#be--1)
+
 ## eq
 
 Tests whether some value equals another.
