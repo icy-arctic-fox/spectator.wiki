@@ -13,7 +13,7 @@ The `#includes?` method is used for this check.
 Any compatible element type can be searched for.
 
 ```crystal
-contain(ELEMENT)
+contain(ITEM)
 ```
 
 Multiple items can be searched for by simply adding more arguments.
@@ -81,45 +81,156 @@ expect(%i[a b c]).to have(:a, Int32)       # false
 
 ## contain_exactly
 
+Checks that a collection contains exactly the specified items.
+This ensures two collections have the same length, same items, and in the same order.
+The `==` operator is used to test equality.
+
 ### Syntax
 
+```crystal
+contain_exactly(ITEM_1, ITEM_2, ..., ITEM_N)
+```
+
+The arguments are all of the items that are expected.
+The items in the collection must be in the same order as the arguments.
+
 ### Examples
+
+```crystal
+expect(%i[a b c]).to contain_exactly(:a, :b, :c) # true
+expect([1, 2, 3]).to contain_exactly(1, 2)       # false
+```
 
 ## match_array
 
+Checks that a collections contains exactly the specified items.
+This ensures two collections have the same length, same items, and in the same order.
+The `==` operator is used to test equality.
+
 ### Syntax
 
+This matcher is identical to [contain_exactly](#contain_exactly),
+except that it takes an array (or enumerable type) as an argument instead of multiple arguments.
+
+```crystal
+match_array(ARRAY)
+```
+
 ### Examples
+
+```crystal
+expect(%i[a b c]).to contain_exactly(%i[a b c]) # true
+expect([1, 2, 3]).to contain_exactly([1, 2])    # false
+```
 
 ## start_with
 
+Checks whether a collection starts with a value that satisfies some criteria.
+Only the first item in the collection is inspected.
+It is checked with the `===` operator.
+This allows testing against types, regular expressions, plain values, and more.
+
 ### Syntax
 
+```crystal
+start_with(CRITERIA)
+```
+
+where `CRITERIA` is the value to match against.
+
 ### Examples
+
+```crystal
+expect([1, 2, 3]).to start_with(1)          # true
+expect(%i[a b c]).to start_with(Symbol)     # true
+expect(%w(foo bar)).to start_with(/foo/)    # true
+expect([1, 2, 3]).to start_with(3)          # false
+expect({:a, 2, "foo"}).to start_with(Int32) # false
+```
 
 ## end_with
 
+Checks whether a collection ends with a value that satisfies some criteria.
+Only the last item in the collection is inspected.
+It is checked with the `===` operator.
+This allows testing against types, regular expressions, plain values, and more.
+
 ### Syntax
 
+```crystal
+end_with(CRITERIA)
+```
+
+where `CRITERIA` is the value to match against.
+
 ### Examples
+
+```crystal
+expect([1, 2, 3]).to end_with(3)          # true
+expect(%i[a b c]).to end_with(Symbol)     # true
+expect(%w(foo bar)).to end_with(/bar/)    # true
+expect([1, 2, 3]).to end_with(1)          # false
+expect({:a, 2, "foo"}).to end_with(Int32) # false
+```
 
 ## be_empty
 
+Checks if the collection has nothing in it.
+
 ### Syntax
 
+```crystal
+be_empty
+```
+
 ### Examples
+
+```crystal
+expect([] of Int32).to be_empty # true
+expect(%i[a b c]).to be_empty   # false
+```
 
 ## have_key
 
+Checks if a `Hash` or `NamedTuple` has a key.
+The `#has_key?` method is used for this check.
+
 ### Syntax
 
+```crystal
+have_key(KEY)
+has_key(KEY)
+```
+
 ### Examples
+
+```crystal
+expect({foo: "bar"}).to have_key(:foo)         # true
+expect({"lucky" => 7}).to have_key("lucky")    # true
+expect({fizz: "buzz"}).to have_key("fizzbuzz") # false
+expect({"unlucky" => 13}).to have_key("lucky") # false
+```
 
 ## have_value
 
+Checks if a `Hash` or `NamedTuple` has a value.
+The `#has_value?` method is used for this check.
+
 ### Syntax
 
+```crystal
+have_value(VALUE)
+has_value(VALUE)
+```
+
 ### Examples
+
+```crystal
+expect({foo: "bar"}).to have_value("bar")        # true
+expect({"lucky" => 7}).to have_value(7)          # true
+expect({fizz: "buzz"}).to have_value("fizzbuzz") # false
+expect({"unlucky" => 13}).to have_value(7)       # false
+```
 
 ## be_within
 
@@ -142,15 +253,3 @@ collection = %i[a b c]
 expect(:a).to be_within(collection) # true
 expect(:z).to be_within(collection) # false
 ```
-
-## all
-
-### Syntax
-
-### Examples
-
-## all_satisfy
-
-### Syntax
-
-### Examples
