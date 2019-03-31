@@ -24,6 +24,7 @@ For a list of available matchers and what they do, check the links below.
 - [Equality](Matchers/Equality-Matchers)
 - [Comparison](Matchers/Comparison-Matchers)
 - [Type](Matchers/Type-Matchers)
+- [String](Matchers/String-Matchers)
 - [Collection](Matchers/Collection-Matchers)
 - [Truthy](Matchers/Truthy-Matchers)
 - [Error](Matchers/Error-Matchers)
