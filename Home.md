@@ -10,6 +10,7 @@ Choose one of the sections below to get started.
   - [Equality](Matchers/Equality-Matchers)
   - [Comparison](Matchers/Comparison-Matchers)
   - [Type](Matchers/Type-Matchers)
+  - [String](Matchers/String-Matchers)
   - [Collection](Matchers/Collection-Matchers)
   - [Truthy](Matchers/Truthy-Matchers)
   - [Error](Matchers/Error-Matchers)
