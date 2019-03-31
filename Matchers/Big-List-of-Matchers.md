@@ -1,10 +1,10 @@
 List of all planned matchers.
 Items checked off are implemented.
 
-- [X] eq
-- [X] ne
-- [X] be ==
-- [X] be !=
+- [X] [eq](Equality-Matchers#eq)
+- [X] [ne](Equality-Matchers#ne)
+- [X] [be ==](Equality-Matchers#be-)
+- [X] [be !=](Equality-Matchers#be--1)
 - [X] be <
 - [X] be <=
 - [X] be >
@@ -29,8 +29,7 @@ Items checked off are implemented.
 - [X] have_value
 - [ ] all
 - [ ] all_satisfy
-- [X] be
-- [X] be(===)
+- [X] [be](Equality-Matchers#be)
 - [X] be_true
 - [X] be_truthy
 - [X] be_false
