@@ -1,7 +1,7 @@
 The comparison matchers check if values relative to one another.
 For instance: less than, greater than, or within a range.
 
-[be_lt](#be_lt) | [be_le](#be_le) | [be_gt](#be_gt) | [be_ge](#be_ge) | [be_within](#be_within-enumerable) | [be_within](#be_within-range) | [be_close](#be_close)
+[be_lt](#be_lt) | [be_le](#be_le) | [be_gt](#be_gt) | [be_ge](#be_ge) | [be_within (enumerable)](#be_within-enumerable) | [be_within (range)](#be_within-range) | [be_close](#be_close)
 
 ## be_lt
 
