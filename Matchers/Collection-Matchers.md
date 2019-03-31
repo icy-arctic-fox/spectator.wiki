@@ -66,9 +66,25 @@
 
 ## be_within
 
+Checks whether a value is within an enumerable collection.
+The `#includes?` method is used for this check.
+
 ### Syntax
 
+```crystal
+be_within(COLLECTION)
+```
+
+where `COLLECTION` is an enumerable collection,
+or instance that responds to the `#includes?` method.
+
 ### Examples
+
+```crystal
+collection = %i[a b c]
+expect(:a).to be_within(collection) # true
+expect(:z).to be_within(collection) # false
+```
 
 ## all
 
