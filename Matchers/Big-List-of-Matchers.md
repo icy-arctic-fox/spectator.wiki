@@ -9,8 +9,8 @@ Items checked off are implemented.
 - [X] [be_le, be <=](Matchers/Comparison-Matchers#be_le)
 - [X] [be_gt, be >](Matchers/Comparison-Matchers#be_gt)
 - [X] [be_ge, be >=](Matchers/Comparison-Matchers#be_ge)
-- [X] [be_within (enumerable)](Matchers/Comparison-Matchers#be_within-enumerable)
-- [X] [be_within (range)](Matchers/Comparison-Matchers#be_within-range)
+- [X] [be_within (enumerable)](Matchers/Collection-Matchers#be_within)
+- [X] [be_within (range)](Matchers/Comparison-Matchers#be_within)
 - [X] [be_close](Matchers/Comparison-Matchers#be_close)
 - [X] be_a
 - [X] respond_to
