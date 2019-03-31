@@ -13,12 +13,13 @@ Items checked off are implemented.
 - [X] be_within.of
 - [X] be_close
 - [X] be_a
+- [X] respond_to
 - [X] contain
 - [X] have
-- [ ] contain_exactly
+- [X] contain_exactly
 - [ ] contain_exactly.in_order
 - [ ] contain_exactly.in_any_order
-- [ ] match_array
+- [X] match_array
 - [ ] match_array.in_order
 - [ ] match_array.in_any_order
 - [X] start_with
