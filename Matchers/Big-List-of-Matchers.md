@@ -14,21 +14,21 @@ Items checked off are implemented.
 - [X] [be_close](Matchers/Comparison-Matchers#be_close)
 - [X] be_a
 - [X] respond_to
-- [X] contain
-- [X] have
-- [X] contain_exactly
+- [X] [contain](Matchers/Collection-Matchers#contain)
+- [X] [have](Matchers/Collection-Matchers#have)
+- [X] [contain_exactly](Matchers/Collection-Matchers#contain_exactly)
 - [ ] contain_exactly.in_order
 - [ ] contain_exactly.in_any_order
-- [X] match_array
+- [X] [match_array](Matchers/Collection-Matchers#match_array)
 - [ ] match_array.in_order
 - [ ] match_array.in_any_order
-- [X] start_with
-- [X] end_with
-- [X] be_empty
-- [X] have_key
-- [X] have_value
-- [ ] all
-- [ ] all_satisfy
+- [X] [start_with](Matchers/Collection-Matchers#start_with)
+- [X] [end_with](Matchers/Collection-Matchers#end_with)
+- [X] [be_empty](Matchers/Collection-Matchers#be_empty)
+- [X] [have_key](Matchers/Collection-Matchers#have_key)
+- [X] [have_value](Matchers/Collection-Matchers#have_value)
+- [ ] [all](Matchers/Collection-Matchers#all)
+- [ ] [all_satisfy](Matchers/Collection-Matchers#all_satisfy)
 - [X] [be](Matchers/Equality-Matchers#be)
 - [X] be_true
 - [X] be_truthy
