@@ -32,8 +32,8 @@ Items checked off are implemented.
 - [X] [be_empty (string)](Matchers/String-Matchers#be_empty)
 - [X] [have_key](Matchers/Collection-Matchers#have_key)
 - [X] [have_value](Matchers/Collection-Matchers#have_value)
-- [ ] [all](Matchers/Collection-Matchers#all)
-- [ ] [all_satisfy](Matchers/Collection-Matchers#all_satisfy)
+- [ ] all
+- [ ] all_satisfy
 - [X] [be](Matchers/Equality-Matchers#be)
 - [X] be_true
 - [X] be_truthy
