@@ -1,3 +1,5 @@
+[contain](#contain) | [have](#have) | [contain_exactly](#contain_exactly) | [match_array](#match_array) | [start_with](#start_with) | [end_with](#end_with) | [be_empty](#be_empty) | [have_key](#have_key) | [have_value](#have_value) | [be_within](#be_within) | [all](#all) | [all_satisfy](#all_satisfy)
+
 ## contain
 
 ### Syntax
@@ -16,19 +18,7 @@
 
 ### Examples
 
-## contain_exactly (any order)
-
-### Syntax
-
-### Examples
-
 ## match_array
-
-### Syntax
-
-### Examples
-
-## match_array (any order)
 
 ### Syntax
 
