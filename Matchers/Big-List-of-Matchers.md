@@ -14,17 +14,22 @@ Items checked off are implemented.
 - [X] [be_close](Matchers/Comparison-Matchers#be_close)
 - [X] be_a
 - [X] respond_to
-- [X] [contain](Matchers/Collection-Matchers#contain)
-- [X] [have](Matchers/Collection-Matchers#have)
+- [X] [contain (enumerable)](Matchers/Collection-Matchers#contain)
+- [X] [contain (string)](Matchers/String-Matchers#contain)
+- [X] [have (enumerable)](Matchers/Collection-Matchers#have)
+- [X] [have (string)](Matchers/String-Matchers#have)
 - [X] [contain_exactly](Matchers/Collection-Matchers#contain_exactly)
 - [ ] contain_exactly.in_order
 - [ ] contain_exactly.in_any_order
 - [X] [match_array](Matchers/Collection-Matchers#match_array)
 - [ ] match_array.in_order
 - [ ] match_array.in_any_order
-- [X] [start_with](Matchers/Collection-Matchers#start_with)
-- [X] [end_with](Matchers/Collection-Matchers#end_with)
-- [X] [be_empty](Matchers/Collection-Matchers#be_empty)
+- [X] [start_with (enumerable)](Matchers/Collection-Matchers#start_with)
+- [X] [start_with (string)](Matchers/String-Matchers#start_with)
+- [X] [end_with (enumerable)](Matchers/Collection-Matchers#end_with)
+- [X] [end_with (string)](Matchers/String-Matchers#end_with)
+- [X] [be_empty (enumerable)](Matchers/Collection-Matchers#be_empty)
+- [X] [be_empty (string)](Matchers/String-Matchers#be_empty)
 - [X] [have_key](Matchers/Collection-Matchers#have_key)
 - [X] [have_value](Matchers/Collection-Matchers#have_value)
 - [ ] [all](Matchers/Collection-Matchers#all)
