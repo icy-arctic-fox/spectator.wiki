@@ -1,7 +1,7 @@
 These matchers operate on a collection of values.
 Typically this is an `Array`, `Tuple`, `Hash` or similar type.
 
-[contain](#contain) | [have](#have) | [contain_exactly](#contain_exactly) | [match_array](#match_array) | [start_with](#start_with) | [end_with](#end_with) | [be_empty](#be_empty) | [have_key](#have_key) | [have_value](#have_value) | [be_within](#be_within) | [all](#all) | [all_satisfy](#all_satisfy)
+[contain](#contain) | [have](#have) | [contain_exactly](#contain_exactly) | [match_array](#match_array) | [start_with](#start_with) | [end_with](#end_with) | [be_empty](#be_empty) | [have_key](#have_key) | [have_value](#have_value) | [be_within](#be_within)
 
 ## contain
 
