@@ -218,7 +218,7 @@ expect(pi_estimate).to be_within(0.0001).of(3.1415)
 ## be_close
 
 Checks if a value is within a tolerable range of what is expected.
-This is functionally identical to the [be_within](#be-within-range) matcher.
+This is functionally identical to the [be_within](#be_within-range) matcher.
 
 ### Syntax
 
