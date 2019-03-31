@@ -1,7 +1,7 @@
 The comparison matchers check if values relative to one another.
 For instance: less than, greater than, or within a range.
 
-[be_lt](#be_lt) | [be_le](#be_le) | [be_gt](#be_gt) | [be_ge](#be_ge) | [be_within (enumerable)](#be_within-enumerable) | [be_within (range)](#be_within-range) | [be_close](#be_close)
+[be_lt](#be_lt) | [be_le](#be_le) | [be_gt](#be_gt) | [be_ge](#be_ge) | [be_within](#be_within) | [be_close](#be_close)
 
 ## be_lt
 
@@ -103,29 +103,7 @@ expect(5 + 1).to be_ge(5) # true
 expect(5 - 1).to be_ge(5) # false
 ```
 
-## be_within (enumerable)
-
-Checks whether a value is within an enumerable collection.
-The `#includes?` method is used for this check.
-
-### Syntax
-
-```crystal
-be_within(COLLECTION)
-```
-
-where `COLLECTION` is an enumerable collection,
-or instance that responds to the `#includes?` method.
-
-### Examples
-
-```crystal
-collection = %i[a b c]
-expect(:a).to be_within(collection) # true
-expect(:z).to be_within(collection) # false
-```
-
-## be_within (range)
+## be_within
 
 Checks whether some value is within a range of values.
 The `#includes?` method is used for this check.
@@ -218,7 +196,7 @@ expect(pi_estimate).to be_within(0.0001).of(3.1415)
 ## be_close
 
 Checks if a value is within a tolerable range of what is expected.
-This is functionally identical to the [be_within](#be_within-range) matcher.
+This is functionally identical to the [be_within](#be_within) matcher.
 
 ### Syntax
 
