@@ -42,9 +42,42 @@ expect({1, "foo", :bar}).to contain(1, :bar)  # true
 
 ## have
 
+Checks whether a collection contains an item that satisfies some criteria.
+The `===` operator is used for this check.
+This allows for things like regular expressions, types, and plain values to be used for comparison.
+
 ### Syntax
 
+```crystal
+have(ITEM)
+```
+
+where `ITEM` is the thing to search for.
+
+Multiple items can be searched for by adding arguments.
+
+```crystal
+have(ITEM_1, ITEM_2, ... ITEM_N)
+```
+
 ### Examples
+
+```crystal
+expect([1, 2, 3]).to have(2)       # true
+expect(%i[a b c]).to have(Symbol)  # true
+expect(%w(foo bar)).to have(/foo/) # true
+expect([1, 2, 3]).to have(4)       # false
+expect(%w(foo bar)).to have(/baz/) # false
+```
+
+And with multiple arguments, all must be true.
+
+```crystal
+expect([1, 2, 3]).to have(1, 2)            # true
+expect({:a, 'b', 3}).to have(Symbol, Char) # true
+expect(%w(foo bar)).to have(/bar/, /baz/)  # false
+expect(%i[a b c]).to have(:a, Int32)       # false
+```
 
 ## contain_exactly
 
