@@ -32,3 +32,4 @@ For a list of available matchers and what they do, check the links below.
 - [Output](Matchers/Output-Matchers)
 - [Misc.](Matchers/Other-Matchers)
 - [Compound](Matchers/Compound-Matchers)
+- [Predicate](Matchers/Predicate-Matchers)
