@@ -34,12 +34,13 @@ Items checked off are implemented.
 - [X] [have_value](Matchers/Collection-Matchers#have_value)
 - [ ] all
 - [ ] all_satisfy
-- [X] [be](Matchers/Equality-Matchers#be)
-- [X] be_true
-- [X] be_truthy
-- [X] be_false
-- [X] be_falsey
-- [X] be_nil
+- [X] [be (case-equality)](Matchers/Equality-Matchers#be)
+- [X] [be (truthy)](Matchers/Truthy-Matchers#be)
+- [X] [be_true](Matchers/Truthy-Matchers#be_true)
+- [X] [be_truthy](Matchers/Truthy-Matchers#be_truthy)
+- [X] [be_false](Matchers/Truthy-Matchers#be_false)
+- [X] [be_falsey](Matchers/Truthy-Matchers#be_falsey)
+- [X] [be_nil](Matchers/Truthy-Matchers#be_nil)
 - [X] raise_error
 - [ ] yield_control
 - [ ] yield_control.times
