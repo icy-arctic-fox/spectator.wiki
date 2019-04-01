@@ -53,7 +53,7 @@ Items checked off are implemented.
 - [ ] output.to_stdout
 - [ ] output.to_stderr
 - [ ] exist
-- [X] match
+- [X] [match](Matchers/String-Matchers#match)
 - [ ] satisfy
 - [ ] change
 - [ ] change.by
@@ -62,6 +62,6 @@ Items checked off are implemented.
 - [ ] change.to
 - [ ] change.by_at_least
 - [ ] change.by_at_most
-- [X] have_attributes
+- [X] [have_attributes](Matchers/Other-Matchers#have_attributes)
 - [ ] and
 - [ ] or
