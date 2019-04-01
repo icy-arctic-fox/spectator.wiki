@@ -119,8 +119,8 @@ match_array(ARRAY)
 ### Examples
 
 ```crystal
-expect(%i[a b c]).to contain_exactly(%i[a b c]) # true
-expect([1, 2, 3]).to contain_exactly([1, 2])    # false
+expect(%i[a b c]).to match_array(%i[a b c]) # true
+expect([1, 2, 3]).to match_array([1, 2])    # false
 ```
 
 ## start_with
