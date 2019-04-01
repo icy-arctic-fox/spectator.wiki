@@ -8,7 +8,7 @@ We have an object that tracks how many pins are left.
 
 ```crystal
 pins = Pins.new # Start with 10 pins.
-pins.roll([1, 2, 3, 4, 5, 6, 8, 9]) # Knock down all but 7 and 10.
+pins.knock_down([1, 2, 3, 4, 5, 6, 8, 9]) # Knock down all but 7 and 10.
 expect(pins.remaining).to eq(2)
 ```
 
