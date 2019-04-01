@@ -41,7 +41,7 @@ Items checked off are implemented.
 - [X] [be_false](Matchers/Truthy-Matchers#be_false)
 - [X] [be_falsey](Matchers/Truthy-Matchers#be_falsey)
 - [X] [be_nil](Matchers/Truthy-Matchers#be_nil)
-- [X] raise_error
+- [X] [raise_error](Matchers/Error-Matchers#raise_error)
 - [ ] yield_control
 - [ ] yield_control.times
 - [ ] yield_with_args
