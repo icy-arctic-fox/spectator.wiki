@@ -4,6 +4,8 @@ These matchers operate on strings.
 
 ## contain
 
+Checks that a string contains some sub-string or character.
+
 ### Syntax
 
 ```crystal
@@ -37,24 +39,72 @@ expect("foobar").to contain('a', 'b', 'c')    # false
 
 ## have
 
-### Syntax
-
-### Examples
+Checks that a string contains some sub-string or character.
+This is identical to [contain](#contain).
 
 ## start_with
 
+Checks that a string starts with a value.
+
 ### Syntax
 
+```crystal
+start_with(SUBSTRING)
+start_with(CHARACTER)
+start_with(REGEX)
+```
+
+where the argument can be a `String`, `Char`, or `Regex`.
+
 ### Examples
+
+```crystal
+expect("foobar").to start_with("foo")  # true
+expect("foobar").to start_with('f')    # true
+expect("FOOBAR").to start_with(/foo/i) # true
+expect("foobar").to start_with("bar")  # false
+expect("foobar").to start_with('b')    # false
+expect("FOOBAR").to start_with(/bar/i) # false
+```
 
 ## end_with
 
+Checks that a string ends with a value.
+
 ### Syntax
 
+```crystal
+end_with(SUBSTRING)
+end_with(CHARACTER)
+end_with(REGEX)
+```
+
+where the argument can be a `String`, `Char`, or `Regex`.
+
 ### Examples
+
+```crystal
+expect("foobar").to end_with("bar")  # true
+expect("foobar").to end_with('r')    # true
+expect("FOOBAR").to end_with(/bar/i) # true
+expect("foobar").to end_with("foo")  # false
+expect("foobar").to end_with('b')    # false
+expect("FOOBAR").to end_with(/foo/i) # false
+```
 
 ## be_empty
 
+Checks if a string is empty.
+
 ### Syntax
 
+```crystal
+be_empty
+```
+
 ### Examples
+
+```crystal
+expect("foobar").to be_empty # false
+expect("").to be_empty       # true
+```
