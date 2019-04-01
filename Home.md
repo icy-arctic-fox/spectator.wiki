@@ -18,6 +18,7 @@ Choose one of the sections below to get started.
   - [Output](Matchers/Output-Matchers)
   - [Misc.](Matchers/Other-Matchers)
   - [Compound](Matchers/Compound-Matchers)
+  - [Predicate](Matchers/Predicate-Matchers)
 - [Subject](Subject)
 - [Hooks](Hooks)
 - [Helper Methods](Helper-Methods)
