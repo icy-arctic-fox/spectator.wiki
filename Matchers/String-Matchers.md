@@ -1,6 +1,6 @@
 These matchers operate on strings.
 
-[contain](#contain) | [have](#have) | [start_with](#start_with) | [end_with](#end_with) | [be_empty](#be_empty)
+[contain](#contain) | [have](#have) | [match](#match) | [start_with](#start_with) | [end_with](#end_with) | [be_empty](#be_empty)
 
 ## contain
 
@@ -41,6 +41,27 @@ expect("foobar").to contain('a', 'b', 'c')    # false
 
 Checks that a string contains some sub-string or character.
 This is identical to [contain](#contain).
+
+## match
+
+Checks that a string matches some regular expression.
+The `=~` operator is used for this check.
+
+### Syntax
+
+```crystal
+match(REGEX)
+```
+
+where `REGEX` is the regular expression to match against.
+
+### Examples
+
+```crystal
+expect("foo").to match(/foo|bar/)  # true
+expect("BAR").to match(/foo|bar/i) # true
+expect("baz").to match(/foo/i)     # false
+```
 
 ## start_with
 
