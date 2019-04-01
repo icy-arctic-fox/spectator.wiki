@@ -12,8 +12,8 @@ Items checked off are implemented.
 - [X] [be_within (enumerable)](Matchers/Collection-Matchers#be_within)
 - [X] [be_within (range)](Matchers/Comparison-Matchers#be_within)
 - [X] [be_close](Matchers/Comparison-Matchers#be_close)
-- [X] be_a
-- [X] respond_to
+- [X] [be_a](Matchers/Type-Matchers#be_a)
+- [X] [respond_to](Matchers/Type-Matchers#respond_to)
 - [X] [contain (enumerable)](Matchers/Collection-Matchers#contain)
 - [X] [contain (string)](Matchers/String-Matchers#contain)
 - [X] [have (enumerable)](Matchers/Collection-Matchers#have)
