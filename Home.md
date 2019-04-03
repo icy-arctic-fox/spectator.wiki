@@ -22,7 +22,6 @@ Choose one of the sections below to get started.
 - [Subject](Subject)
 - [Hooks](Hooks)
 - [Helper Methods](Helper-Methods)
-- [Pending Tests](Pending-Tests)
 - [Sample Values](Sample-Values)
 - [Concise Syntax](Given-Syntax)
 - [Command Line Usage](Command-Line-Usage)
