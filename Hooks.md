@@ -241,3 +241,56 @@ describe Something do
   end
 end
 ```
+
+## Pre- and Post-conditions
+
+Pre- and post-condition hooks are slightly different than before and after hooks.
+These are typically used to check assumptions about the code being tested.
+Identical expectations made in different examples can be DRY'd up with conditions.
+
+The conditions are executed once per example in the context (and sub-contexts).
+Inside a [sample](Sample-Values) block, the hooks are run for every example of every iteration.
+If the condition fails, then the example fails.
+
+Conditions can be used to check state before a test and that a test didn't do anything unexpected.
+Additionally, they can use values and methods in the context like examples can.
+
+```crystal
+let(original_array) { array.dup }
+pre_condition { expect(array).to_not be_nil }
+post_condition { expect(array).to match_array(original_array) }
+
+it "does something with the array" do
+  # Test an operation on the array,
+  # but the post_condition ensures the array wasn't modified.
+end
+```
+
+If multiple condition blocks of the same type are specified, then they are run in the order they were defined.
+
+```crystal
+pre_condition { expect(array).to_not be_nil } # 1
+pre_condition { expect(array.size).to eq(3) } # 2
+```
+
+With nested contexts, the outer pre-conditions conditions will run first.
+Conversely, outer conditions will run last for post-conditions.
+
+```crystal
+describe Something do
+  let(original_array) { array.dup }
+  pre_condition { is_expected.to_not be_nil } # 1
+  post_condition { expect(array).to match_array(original_array) } # 5
+
+  describe "#foo" do
+    pre_condition { expect(subject.foo).to_not be_nil } # 2
+    post_condition { expect(array.size).to eq(3) } # 4
+
+    it "does a cool thing" do
+      # 3
+    end
+  end
+end
+```
+
+Pre- and post-conditions run as-if they are part of the example code.
