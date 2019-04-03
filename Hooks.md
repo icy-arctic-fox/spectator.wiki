@@ -3,6 +3,8 @@ There are two categories of hooks.
 The first sets up the environment for testing and cleans it up.
 The second handles pre- and post-conditions.
 
+[before_each](#before_each-and-after_each) | [before_all](#before_all-and-after_all) | [after_each](#before_each-and-after_each) | [after_all](#before_all-and-after_all) | [around_each](#around_each) | [pre_condition](#pre-and-post-conditions) | [post_condition](#pre-and-post-conditions)
+
 ## `before_each` and `after_each`
 
 The `before_each` hook identifies code that should be run before a test.
