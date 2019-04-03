@@ -1,0 +1,243 @@
+Hooks can be used to execute code before and after tests.
+There are two categories of hooks.
+The first sets up the environment for testing and cleans it up.
+The second handles pre- and post-conditions.
+
+## `before_each` and `after_each`
+
+The `before_each` hook identifies code that should be run before a test.
+The code is run before every test in the same context as the hook and all nested contexts.
+The `after_each` hook does the same, but for code that runs after a test.
+Inside a [sample](Sample-Values) block, the hooks are run for every example of every iteration.
+These hooks are typically used for setting up an environment or scenario for the test and cleaning up after.
+If a hook raises an error, the current example will be skipped and marked as an error.
+
+```crystal
+before_each { DB.populate_with_sample_data } # 1
+after_each { DB.empty }
+
+it "does something" do
+  # 2
+end
+```
+
+The hooks can use values and methods in the context like examples can.
+Hooks are invoked in the same scope as the example code.
+
+```crystal
+let(array) { [1, 2, 3] }
+before_each { array << 4 }
+```
+
+If multiple hooks of the same type are specified, then they are run in the order they were defined.
+
+```crystal
+before_each { Thing.first }  # 1
+before_each { Thing.second } # 2
+```
+
+With nested contexts, the outer blocks will run first for before hooks.
+Conversely, outer blocks run last for after hooks.
+
+```crystal
+describe Something do
+  before_each { Something.start } # 1
+  after_each { Something.finish } # 5
+
+  describe "#foo" do
+    before_each { Something.foo } # 2
+    after_each { Something.bar } # 4
+
+    it "does a cool thing" do
+      # 3
+    end
+  end
+end
+```
+
+## `before_all` and `after_all`
+
+The `before_all` hook identifies code that should be run before all tests in a context.
+The code is run before any tests in the same context as the hook and all nested contexts.
+The `after_all` hook does the same, but for code that runs after a test.
+These hooks run only once.
+However, inside a [sample](Sample-Values) block, the hooks are run once for every iteration.
+If a hook raises an error, the current example will be skipped and marked as an error.
+
+When possible, the `before_each` and `after_each` hooks should be used instead.
+Those can establish a known state for each test.
+The tests that run between the hooks could alter the state and destabilize the other tests.
+Since the `before_all` and `after_all` hooks run once per context,
+that state can't be guaranteed to be the same for all tests.
+Although, there are some cases where it is more reasonable to use `before_all` and `after_all`.
+One such case is when set-up and tear-down is too expensive (or time consuming) to run for every test.
+
+Execution order is the same as `before_each` and `after_each`.
+
+```crystal
+before_all { DB.populate_with_sample_data } # 1
+after_all { DB.empty }
+
+it "does something" do
+  # 2
+end
+```
+
+The hooks *cannot* use values and methods in the context like examples can.
+These hooks aren't tied to any example, and can't reference variables in them.
+
+```crystal
+let(array) { [1, 2, 3] }
+before_all { array << 4 } # DOES NOT WORK!
+```
+
+If multiple hooks of the same type are specified, then they are run in the order they were defined.
+
+```crystal
+before_all { Thing.first }  # 1
+before_all { Thing.second } # 2
+```
+
+With nested contexts, the outer blocks will run first for before hooks.
+Conversely, outer blocks run last for after hooks.
+
+```crystal
+describe Something do
+  before_all { Something.start } # 1
+  after_all { Something.finish } # 5
+
+  describe "#foo" do
+    before_all { Something.foo } # 2
+    after_all { Something.bar } # 4
+
+    it "does a cool thing" do
+      # 3
+    end
+  end
+end
+```
+
+When the "each" and "all" hooks are mixed together,
+`before_all` runs first and `after_all` runs last.
+
+```crystal
+describe Something do
+  before_all { DB.setup } # 1
+  after_all { DB.cleanup } # 7
+
+  before_each { DB.start_transaction } # 3
+  after_each { DB.abort_transaction } # 6
+
+  describe "#foo" do
+    before_each { DB.add_sample_data } # 2
+    after_each { DB.remove_sample_data } # 5
+
+    it "does a cool thing" do
+      # 4
+    end
+  end
+end
+```
+
+## `around_each`
+
+The `around_each` hook wraps an example.
+This can be used as an alternative to `#before_each` and `#after_each` hooks.
+It is typically used in cases where a test must be run inside a block.
+The same rules for "each" hooks apply to this hook.
+
+```crystal
+around_each do |proc|
+  Thing.run do
+    proc.call
+  end
+end
+
+it "does something" do
+  # ...
+end
+```
+
+The hook is provided a `proc` as an argument.
+That proc must be called in order to run the example.
+
+```crystal
+around_each do |proc|
+  Thing.run do
+    # Missing proc.call
+  end
+end
+
+it "does something" do
+  # Whoops! This is never run.
+end
+```
+
+The hook can use values and methods in the context like examples can.
+It is called in the same scope as the example code.
+
+```crystal
+let(array) { [1, 2, 3] }
+around_each do |proc|
+  array << 4
+  proc.call
+  array.pop
+end
+```
+
+If multiple `#around_each` blocks are specified, then they are run in the order they were defined.
+
+```crystal
+around_each { |p| p.call } # 1
+around_each { |p| p.call } # 2
+```
+
+With nested contexts, the outer blocks will run first.
+But the return from calling the proc will be in the reverse order.
+
+```crystal
+describe Something do
+  around_each do |proc|
+    Thing.foo # 1
+    proc.call
+    Thing.bar # 5
+  end
+
+  describe "#foo" do
+    around_each do |proc|
+      Thing.foo # 2
+      proc.call
+      Thing.bar # 4
+    end
+
+    it "does a cool thing" do
+      # 3
+    end
+  end
+end
+```
+
+When mixed with the other "each" and "all" hooks,
+`around_each` starts execution after `before_each` and finishes execution before `after_each`.
+
+```crystal
+describe Something do
+  before_all { DB.setup } # 1
+  after_all { DB.cleanup } # 7
+
+  around_each do |proc|
+    Simulation.run do # 3
+      proc.call
+    end # 5
+  end
+
+  describe "#foo" do
+    before_each { DB.start_transaction } # 2
+    after_each { DB.end_transaction } # 6
+
+    it "does a cool thing" do
+      # 4
+    end
+  end
+end
+```
