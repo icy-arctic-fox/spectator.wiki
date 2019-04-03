@@ -294,3 +294,69 @@ end
 ```
 
 Pre- and post-conditions run as-if they are part of the example code.
+
+## Hook Ordering
+
+Hooks and conditions run in the following order:
+
+```crystal
+Spectator.describe String do
+  before_all { puts "outer before_all"  } # 1
+  before_each { puts "outer before_each" } # 3
+
+  after_all { puts "outer after_all" } # 17
+  after_each { puts "outer after_each" } # 15
+
+  around_each do |proc|
+    puts "outer around_each begin" # 5
+    proc.call
+    puts "outer around_each end" # 13
+  end
+
+  pre_condition { puts "outer pre_condition" } # 7
+  post_condition { puts "outer post_condition" } # 11
+
+  describe "#foo" do
+    before_all { puts "inner before_all" } # 2
+    before_each { puts "inner before_each" } # 4
+
+    after_all { puts "inner after_all" } # 16
+    after_each { puts "inner after_each" } # 14
+
+    around_each do |proc|
+      puts "inner around_each begin" # 6
+      proc.call
+      puts "inner around_each end" # 12
+    end
+
+    pre_condition { puts "inner pre_condition" } # 8
+    post_condition { puts "inner post_condition" } # 10
+
+    it "does something" do
+      puts "example code" # 9
+    end
+  end
+end
+```
+
+Output:
+
+```text
+outer before_all
+inner before_all
+outer before_each
+inner before_each
+outer around_each begin
+inner around_each begin
+outer pre_condition
+inner pre_condition
+example code
+inner post_condition
+outer post_condition
+inner around_each end
+outer around_each end
+inner after_each
+outer after_each
+inner after_all
+outer after_all
+```
