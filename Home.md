@@ -6,6 +6,7 @@ Choose one of the sections below to get started.
 - [Getting Started](Getting-Started)
 - [Structure of a Spec](Structure)
 - [Migrating from Crystal Spec](Migrating)
+- [Expectations](Expectations)
 - [Matchers](Matchers)
   - [Equality](Matchers/Equality-Matchers)
   - [Comparison](Matchers/Comparison-Matchers)
