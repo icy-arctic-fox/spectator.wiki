@@ -44,6 +44,7 @@ require "spectator"
 require "spectator/should"
 ```
 
+For more details, see the documentation on [should syntax](Should).
 If you have `require "spec"` in your code, remove it.
 It will cause conflicts if both frameworks are loaded at the same time.
 
