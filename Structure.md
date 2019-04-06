@@ -111,7 +111,7 @@ end
 Notice in the previous example that `string` was defined after it was used by `subject`.
 This is allowed as long as everything is defined eventually before the test uses it.
 Additionally, values defined by outer contexts can be used by nested contexts.
-For more information on values, see the documentation on [subject](#Subject).
+For more information on values, see the documentation on [subject](Subject).
 
 ### Nesting
 
