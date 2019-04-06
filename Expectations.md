@@ -54,3 +54,18 @@ expect { 1 + 2 }.to eq(3)
 
 Works as expected.
 The block is evaluated and the return value is used by the matcher.
+
+The short-hand block syntax can be used in partials.
+For instance:
+
+```crystal
+expect(&.odd?).to be_true
+```
+
+expands to:
+
+```crystal
+expect { subject.odd? }.to be_true
+```
+
+When using the short-hand syntax, the [subject](Subject#subject) is always used.
