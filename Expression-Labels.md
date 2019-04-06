@@ -42,4 +42,4 @@ This makes it clearer what was actually being checked.
 These labels are captured by macros in Spectator during compilation.
 Only macros can do this, so any method (not a macro) won't be able to capture an expression label.
 There are some places in Spectator that can't use labels.
-The primary ones are the "should" syntax and `be OPERATOR` matchers.
+The primary ones are the [should](Should) syntax and `be OPERATOR` matchers.
