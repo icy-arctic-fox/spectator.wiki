@@ -217,12 +217,70 @@ Spectator.describe User do
     expect(user.can_drive?).to be_true
     expect(user.can_vote?).to be_true
   end
+end
 ```
 
 See the documentation on [given](Given-Syntax) for more information.
 
 ## Examples
 
+Examples are meat of a spec.
+They're the blocks that test that the code does what it should.
+An example is defined by using `it`.
+Additionally, `specify` can be used instead, depending on your needs.
+A description follows and then the block of code designating the test.
+The description is optional, but recommended.
+
+```crystal
+require "./spec_helper"
+
+Spectator.describe Bytes do
+  it "stores an array of bytes" do
+    bytes = Bytes.new(32)
+    bytes[0] = 42
+    expect(bytes[0]).to eq(42)
+  end
+end
+```
+
+Each test should contain at least one expectation/assertion.
+For details on them, see the documentation on [expectations](Expectations).
+
 ### Pending Tests
 
+Tests can be skipped by changing `it` to `pending`.
+If you prefer, `skip` and `xit` can also be used, which are [used by RSpec](https://relishapp.com/rspec/rspec-core/v/3-8/docs/pending-and-skipped-examples/skip-examples).
+
+```crystal
+require "./spec_helper"
+
+Spectator.describe Nil do
+  pending "this is skipped" do
+    # ...
+  end
+end
+```
+
+The test in the example will not run.
+This can be useful to stub tests for features that are not complete.
+
 ### Short-hand Syntax
+
+The `it` syntax can be shortened for one-liner tests.
+
+```crystal
+require "./spec_helper"
+
+Spectator.describe String do
+  let(string) { "foobar" }
+
+  describe "#upcase" do
+    subject { string.upcase }
+
+    # Short-hand for one-liner.
+    it is_expected.to be("FOOBAR")
+  end
+end
+```
+
+The description is generated from the expectation.
