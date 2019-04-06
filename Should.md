@@ -1,5 +1,5 @@
 By default, Spectator uses the `expect` syntax.
-This matches the recommended practice by RSpec to use `expect` over `should`.
+This matches the [recommended practice for RSpec](http://www.betterspecs.org/#expect) to use `expect` over `should`.
 However, if you still want to use the `should` syntax,
 especially since it is the default for Crystal's built-in spec,
 you can enable it by adding one line to your `spec_helper.cr` file.
