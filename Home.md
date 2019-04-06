@@ -27,4 +27,5 @@ Choose one of the sections below to get started.
 - [Concise Syntax](Given-Syntax)
 - [Command Line Usage](Command-Line-Usage)
 - [Configuration](Configuration)
+- [Should Syntax](Should)
 - [Output](Output)
