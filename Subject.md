@@ -74,6 +74,23 @@ subject { "foobar" }
 it is_expected.to start_with(/foo/)
 ```
 
+Code can be reduced even more when using subjects.
+These three are functionally equivalent:
+
+```crystal
+expect(subject).to eq("foo")
+is_expected.to eq("foo")
+is("foo")
+```
+
+And the same with negated matching:
+
+```crystal
+expect(subject).to_not eq("foo")
+is_expected.to_not eq("foo")
+is_not("foo")
+```
+
 ## `let` and `let!`
 
 Arbitrary expressions can be named by using the `let` and `let!` methods.
