@@ -163,6 +163,8 @@ This helps builds up situations to test code,
 instead of rebuilding the situation slightly differently in every test.
 For additional information on `before_each` and `after_each`, see the documentation on [hooks](Hooks).
 
+Contexts cannot be nested inside of examples (`it` block).
+
 ### Special Groups
 
 In addition to `context` and `describe`, there are some contexts that do more than group examples.
@@ -245,6 +247,7 @@ end
 
 Each test should contain at least one expectation/assertion.
 For details on them, see the documentation on [expectations](Expectations).
+Expectations can exist inside example blocks and [conditions](Hooks#pre-and-post-conditions).
 
 ### Pending Tests
 
