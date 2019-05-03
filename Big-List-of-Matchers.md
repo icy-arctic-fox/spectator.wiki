@@ -1,0 +1,67 @@
+List of all planned matchers.
+Items checked off are implemented.
+
+- [X] [eq](Equality-Matchers#eq)
+- [X] [ne](Equality-Matchers#ne)
+- [X] [be ==](Equality-Matchers#be-)
+- [X] [be !=](Equality-Matchers#be--1)
+- [X] [be_lt, be <](Comparison-Matchers#be_lt)
+- [X] [be_le, be <=](Comparison-Matchers#be_le)
+- [X] [be_gt, be >](Comparison-Matchers#be_gt)
+- [X] [be_ge, be >=](Comparison-Matchers#be_ge)
+- [X] [be_within (enumerable)](Collection-Matchers#be_within)
+- [X] [be_within (range)](Comparison-Matchers#be_within)
+- [X] [be_close](Comparison-Matchers#be_close)
+- [X] [be_a](Type-Matchers#be_a)
+- [X] [respond_to](Type-Matchers#respond_to)
+- [X] [contain (enumerable)](Collection-Matchers#contain)
+- [X] [contain (string)](String-Matchers#contain)
+- [X] [have (enumerable)](Collection-Matchers#have)
+- [X] [have (string)](String-Matchers#have)
+- [X] [contain_exactly](Collection-Matchers#contain_exactly)
+- [ ] contain_exactly.in_order
+- [ ] contain_exactly.in_any_order
+- [X] [match_array](Collection-Matchers#match_array)
+- [ ] match_array.in_order
+- [ ] match_array.in_any_order
+- [X] [start_with (enumerable)](Collection-Matchers#start_with)
+- [X] [start_with (string)](String-Matchers#start_with)
+- [X] [end_with (enumerable)](Collection-Matchers#end_with)
+- [X] [end_with (string)](String-Matchers#end_with)
+- [X] [be_empty (enumerable)](Collection-Matchers#be_empty)
+- [X] [be_empty (string)](String-Matchers#be_empty)
+- [X] [have_key](Collection-Matchers#have_key)
+- [X] [have_value](Collection-Matchers#have_value)
+- [ ] all
+- [ ] all_satisfy
+- [X] [be (case-equality)](Equality-Matchers#be)
+- [X] [be (truthy)](Truthy-Matchers#be)
+- [X] [be_true](Truthy-Matchers#be_true)
+- [X] [be_truthy](Truthy-Matchers#be_truthy)
+- [X] [be_false](Truthy-Matchers#be_false)
+- [X] [be_falsey](Truthy-Matchers#be_falsey)
+- [X] [be_nil](Truthy-Matchers#be_nil)
+- [X] [raise_error](Error-Matchers#raise_error)
+- [ ] yield_control
+- [ ] yield_control.times
+- [ ] yield_with_args
+- [ ] yield_with_args.times
+- [ ] yield_with_no_args
+- [ ] yield_with_no_args.times
+- [ ] yield_successive_args
+- [ ] output
+- [ ] output.to_stdout
+- [ ] output.to_stderr
+- [ ] exist
+- [X] [match](String-Matchers#match)
+- [ ] satisfy
+- [ ] change
+- [ ] change.by
+- [ ] change.from
+- [ ] change.from.to
+- [ ] change.to
+- [ ] change.by_at_least
+- [ ] change.by_at_most
+- [X] [have_attributes](Other-Matchers#have_attributes)
+- [ ] and
+- [ ] or
