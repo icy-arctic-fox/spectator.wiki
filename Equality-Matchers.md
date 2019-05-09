@@ -48,9 +48,8 @@ expect(actual).to ne("foo") # false
 
 ## be
 
-Tests whether some value semantically equals another.
-The `===` operator is used for this check.
-This can test the behavior of a "when" condition in a case block.
+Tests whether two things reference the same object.
+The `Reference#same?` method is used for this check.
 
 ### Syntax
 
@@ -58,27 +57,14 @@ This can test the behavior of a "when" condition in a case block.
 be(EXPECTED)
 ```
 
-where `EXPECTED` is the desired "thing."
+where `EXPECTED` is the desired reference.
 
 ### Examples
 
 ```crystal
-tuple = {1, "foo"}
-expect(tuple).to be({Int32, String}) # true
-```
-
-There are other possible usages,
-but these have other recommended matchers.
-
-```crystal
-expect("foo").to be("foo")
-expect("foo").to eq("foo") # recommended
-
-expect("bar").to be(/bar/)
-expect("bar").to match(/bar/) # recommended
-
-expect(5).to be(Int32)
-expect(5).to be_a(Int32) # recommended
+arr = [1, 2, 3]
+expect(arr).to be(arr) # true
+expect(arr.dup).to_not be(arr) # true
 ```
 
 ## be ==
