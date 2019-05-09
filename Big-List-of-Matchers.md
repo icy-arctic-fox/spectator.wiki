@@ -5,6 +5,7 @@ Items checked off are implemented.
 - [X] [ne](Equality-Matchers#ne)
 - [X] [be ==](Equality-Matchers#be-)
 - [X] [be !=](Equality-Matchers#be--1)
+- [X] [match](Equality-Matchers#match)
 - [X] [be_lt, be <](Comparison-Matchers#be_lt)
 - [X] [be_le, be <=](Comparison-Matchers#be_le)
 - [X] [be_gt, be >](Comparison-Matchers#be_gt)
