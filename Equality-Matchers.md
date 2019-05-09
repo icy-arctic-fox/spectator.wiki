@@ -1,7 +1,7 @@
 Equality matchers deal with testing whether two things are the same.
 Equality can be checked in multiple ways, hence why Crystal has multiple equality methods.
 
-[eq](#eq) | [ne](#ne) | [be](#be) | [be ==](#be-) | [be !=](#be--1)
+[eq](#eq) | [ne](#ne) | [be](#be) | [be ==](#be-) | [be !=](#be--1) | [match](#match)
 
 ## eq
 
@@ -115,4 +115,36 @@ where `NOT_EXPECTED` is the undesired value.
 ```crystal
 expect(2 + 2).to be != 4     # false
 expect("foo").to be != "bar" # true
+```
+
+## match
+
+Tests whether a value is semantically equals another.
+The `===` operator is used for this check.
+This can test the behavior of a "when" condition in a case block.
+
+### Syntax
+
+```crystal
+match(EXPECTED)
+```
+
+where `EXPECTED` is the desired "thing."
+
+### Examples
+
+```crystal
+tuple = {1, "foo"}
+expect(tuple).to match({Int32, String}) # true
+```
+
+There are other possible usages,
+but these have other recommended matchers.
+
+```crystal
+expect("foo").to match("foo")
+expect("foo").to eq("foo") # recommended
+
+expect(5).to match(Int32)
+expect(5).to be_a(Int32) # recommended
 ```
