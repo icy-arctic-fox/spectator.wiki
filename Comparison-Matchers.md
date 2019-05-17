@@ -1,7 +1,7 @@
 The comparison matchers check if values relative to one another.
 For instance: less than, greater than, or within a range.
 
-[be_lt](#be_lt) | [be_le](#be_le) | [be_gt](#be_gt) | [be_ge](#be_ge) | [be_within](#be_within) | [be_close](#be_close)
+[be_lt](#be_lt) | [be_le](#be_le) | [be_gt](#be_gt) | [be_ge](#be_ge) | [be_within](#be_within) | [be_close](#be_close) | [be_between](#be_between)
 
 ## be_lt
 
@@ -105,45 +105,13 @@ expect(5 - 1).to be_ge(5) # false
 
 ## be_within
 
-Checks whether some value is within a range of values.
+Checks whether some value is within a delta of some value.
 The `#includes?` method is used for this check.
 
 ### Syntax
 
-There are numerous ways to use this matcher.
-To start, here are the basic syntaxes:
-
-```crystal
-be_within(RANGE)
-be_within(MIN, MAX)
-```
-
-`RANGE` is a Crystal `Range` instance or literal.
-`MIN` and `MAX` are lower and upper bounds.
-When the latter syntax is used, the range is *inclusive* by default.
-
-Additonally, an exclusivity modifier can be added to the matcher.
-This is done by simply adding `.inclusive` or `.exclusive` to the end.
-
-```crystal
-be_within(RANGE).inclusive
-be_within(MIN, MAX).inclusive
-be_within(RANGE).exclusive
-be_within(MIN, MAX).exclusive
-```
-
-When `RANGE` is a `Range` instance or literal, and the modifier is used, the original range is overridden.
-For instance:
-
-```crystal
-be_within(0..10).exclusive # is the same as:
-be_within(0...10)
-
-be_within(0...10).inclusive # is the same as:
-be_within(0..10)
-```
-
-The last syntax deals with deltas.
+The `.of` suffix must be used in this scenario,
+otherwise the [alternate version](Collection-Matchers#be_within) for collections is used.
 
 ```crystal
 be_within(DELTA).of(CENTER)
@@ -153,7 +121,7 @@ where `DELTA` is how much the value can vary from `CENTER`.
 This is effectively the same as doing:
 
 ```crystal
-be_within(CENTER - DELTA, CENTER + DELTA)
+be_between(CENTER - DELTA, CENTER + DELTA)
 ```
 
 The exclusivity modifiers are also available for this syntax.
@@ -164,30 +132,6 @@ be_within(DELTA).of(CENTER).exclusive
 ```
 
 ### Examples
-
-Using ranges:
-
-```crystal
-expect(5).to be_within(0..10)   # true
-expect(42).to be_within(0...10) # false
-```
-
-Using min and max:
-
-```crystal
-expect(Random.rand(10)).to be_within(0, 10)  # true
-expect(Random.rand(10)).to be_within(10, 20) # false
-```
-
-Using exclusivity modifiers:
-
-```crystal
-expect(Random.rand(10)).to be_within(0, 10).exclusive # true
-expect(10).to be_within(0, 10).exclusive              # false
-expect(10).to be_within(0, 10).inclusive              # true
-```
-
-The delta form is useful for floating-point numbers.
 
 ```crystal
 expect(pi_estimate).to be_within(0.0001).of(3.1415)
@@ -213,4 +157,41 @@ and `DELTA` is the amount the value can vary.
 
 ```crystal
 expect(pi_estimate).to be_close(3.1415, 0.0001)
+```
+
+## be_between
+
+Checks whether some value is within a range of values.
+The `#includes?` method is used for this check.
+
+### Syntax
+
+```crystal
+be_between(MIN, MAX)
+```
+
+`MIN` and `MAX` are lower and upper bounds.
+The range is *inclusive* by default.
+
+Additonally, an exclusivity modifier can be added to the matcher.
+This is done by simply adding `.inclusive` or `.exclusive` to the end.
+
+```crystal
+be_between(MIN, MAX).inclusive
+be_between(MIN, MAX).exclusive
+```
+
+### Examples
+
+```crystal
+expect(Random.rand(10)).to be_between(0, 10)  # true
+expect(Random.rand(10)).to be_between(10, 20) # false
+```
+
+Using exclusivity modifiers:
+
+```crystal
+expect(Random.rand(10)).to be_between(0, 10).exclusive # true
+expect(10).to be_between(0, 10).exclusive              # false
+expect(10).to be_between(0, 10).inclusive              # true
 ```
