@@ -1,5 +1,5 @@
 Predicate matchers can be used on objects that provide predicate methods.
-Methods like `empty?`, `nil?`, `#blank?`, and `#friday?` are examples of predicate methods.
+Methods like `#empty?`, `#nil?`, `#blank?`, and `#friday?` are examples of predicate methods.
 They are methods that end in a question mark and return a boolean.
 
 There is no explicit keyword or matcher for these.
