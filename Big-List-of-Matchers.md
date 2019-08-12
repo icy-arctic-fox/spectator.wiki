@@ -57,13 +57,13 @@ Items checked off are implemented.
 - [ ] exist
 - [X] [match](String-Matchers#match)
 - [ ] satisfy
-- [ ] change
-- [ ] change.by
-- [ ] change.from
-- [ ] change.from.to
-- [ ] change.to
-- [ ] change.by_at_least
-- [ ] change.by_at_most
+- [X] [change](Other-Matchers#change)
+- [X] [change.by](Other-Matchers#change)
+- [X] [change.from](Other-Matchers#change)
+- [X] [change.from.to](Other-Matchers#change)
+- [X] [change.to](Other-Matchers#change)
+- [X] [change.by_at_least](Other-Matchers#change)
+- [X] [change.by_at_most](Other-Matchers#change)
 - [X] [have_attributes](Other-Matchers#have_attributes)
 - [ ] and
 - [ ] or
