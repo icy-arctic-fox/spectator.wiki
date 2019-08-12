@@ -158,6 +158,12 @@ end
 The same name can be used in nested contexts.
 Doing so will override the outer context's.
 
+The `let` method also has an assignment variation that sets the value immediately.
+
+```crystal
+let now = Time.now
+```
+
 ## `described_class` and Implicit Subjects
 
 Typically specs describe a type.
