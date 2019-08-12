@@ -94,11 +94,23 @@ contain_exactly(ITEM_1, ITEM_2, ..., ITEM_N)
 The arguments are all of the items that are expected.
 The items in the collection must be in the same order as the arguments.
 
+Additionally, an order modifier can be added to the matcher. This is done by simply adding `.in_order` or `.in_any_order` to the end.
+
+```crystal
+contain_exactly(ITEM_1, ITEM_2, ..., ITEM_N).in_order
+contain_exactly(ITEM_1, ITEM_2, ..., ITEM_N).in_any_order
+```
+
+The `.in_order` modifier is the default behavior when none is specified. The `.in_any_order` modifier does what you expect, and allows the collection to match elements in any order, but all elements must be present.
+
 ### Examples
 
 ```crystal
 expect(%i[a b c]).to contain_exactly(:a, :b, :c) # true
 expect([1, 2, 3]).to contain_exactly(1, 2)       # false
+
+expect([3, 2, 1]).to contain_exactly(1, 2, 3).in_any_order # true
+expect(%i[a b c]).to contain_exactly(:c, :b, :a).in_order  # false
 ```
 
 ## match_array
@@ -116,11 +128,23 @@ except that it takes an array (or enumerable type) as an argument instead of mul
 match_array(ARRAY)
 ```
 
+Additionally, an order modifier can be added to the matcher. This is done by simply adding `.in_order` or `.in_any_order` to the end.
+
+```crystal
+match_array(ARRAY).in_order
+match_array(ARRAY).in_any_order
+```
+
+The `.in_order` modifier is the default behavior when none is specified. The `.in_any_order` modifier does what you expect, and allows the collection to match elements in any order, but all elements must be present.
+
 ### Examples
 
 ```crystal
 expect(%i[a b c]).to match_array(%i[a b c]) # true
 expect([1, 2, 3]).to match_array([1, 2])    # false
+
+expect([3, 2, 1]).to match_array([1, 2, 3]).in_any_order # true
+expect(%i[a b c]).to match_array(%i[c b a]).in_order     # false
 ```
 
 ## start_with
