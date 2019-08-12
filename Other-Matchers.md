@@ -108,3 +108,14 @@ end
 
 expect { p.call }.to_not change { i } # true
 ```
+
+The block short-hand syntax can also be used.
+It will attach to the [`subject`](https://gitlab.com/arctic-fox/spectator/wikis/Subject#subject).
+
+```crystal
+subject { [1, 2, 3] }
+
+it "changes the size" do
+  expect { subject << 4 }.to change(&.size).by(1)
+end
+```
