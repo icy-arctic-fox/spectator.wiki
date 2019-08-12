@@ -1,7 +1,7 @@
 These matchers operate on a collection of values.
 Typically this is an `Array`, `Tuple`, `Hash` or similar type.
 
-[contain](#contain) | [have](#have) | [contain_exactly](#contain_exactly) | [match_array](#match_array) | [start_with](#start_with) | [end_with](#end_with) | [be_empty](#be_empty) | [have_key](#have_key) | [have_value](#have_value) | [be_within](#be_within)
+[contain](#contain) | [have](#have) | [contain_exactly](#contain_exactly) | [match_array](#match_array) | [start_with](#start_with) | [end_with](#end_with) | [be_empty](#be_empty) | [have_key](#have_key) | [have_value](#have_value) | [be_within](#be_within) | [all](#all)
 
 ## contain
 
@@ -276,4 +276,26 @@ or instance that responds to the `#includes?` method.
 collection = %i[a b c]
 expect(:a).to be_within(collection) # true
 expect(:z).to be_within(collection) # false
+```
+
+## all
+
+Checks that all elements in a collection satisfy another matcher.
+The actual value must be an `Enumerable`.
+
+### Syntax
+
+Any compatible matcher can be used.
+
+```crystal
+all(MATCHER)
+```
+
+### Examples
+
+```crystal
+array = [1, 2, 3, 4, 5]
+expect(array).to all(be_a(Int32)) # true
+expect(array).to all(be_even)     # false
+expect(array).to all(be_lt(10))   # true
 ```
