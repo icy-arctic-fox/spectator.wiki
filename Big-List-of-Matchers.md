@@ -21,11 +21,11 @@ Items checked off are implemented.
 - [X] [have (enumerable)](Collection-Matchers#have)
 - [X] [have (string)](String-Matchers#have)
 - [X] [contain_exactly](Collection-Matchers#contain_exactly)
-- [ ] contain_exactly.in_order
-- [ ] contain_exactly.in_any_order
+- [X] [contain_exactly.in_order](Collection-Matchers#contain_exactly)
+- [X] [contain_exactly.in_any_order](Collection-Matchers#contain_exactly)
 - [X] [match_array](Collection-Matchers#match_array)
-- [ ] match_array.in_order
-- [ ] match_array.in_any_order
+- [X] [match_array.in_order](Collection-Matchers#match_array)
+- [X] [match_array.in_any_order](Collection-Matchers#match_array)
 - [X] [start_with (enumerable)](Collection-Matchers#start_with)
 - [X] [start_with (string)](String-Matchers#start_with)
 - [X] [end_with (enumerable)](Collection-Matchers#end_with)
