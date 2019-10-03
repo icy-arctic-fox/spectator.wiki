@@ -20,6 +20,7 @@ Choose one of the sections below to get started.
   - [Misc.](Other-Matchers)
   - [Compound](Compound-Matchers)
   - [Predicate](Predicate-Matchers)
+  - [Custom](Custom-Matchers)
 - [Subject](Subject)
 - [Hooks](Hooks)
 - [Helper Methods](Helper-Methods)
