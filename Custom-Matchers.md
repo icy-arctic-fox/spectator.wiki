@@ -31,7 +31,7 @@ struct MultipleOfMatcher(ExpectedType) < Spectator::Matchers::ValueMatcher(Expec
   # Message displayed when the matcher isn't satisfied and is negated.
   # This is essentially what would satisfy the matcher if it wasn't negated.
   # The message should typically only contain the test expression labels.
-  private def failure_message_when_negated(actual) : String
+  private def failure_message_when_negated(actual : Spectator::TestExpression(T)) : String
     "#{actual.label} is a multiple of #{expected.label}"
   end
 end
