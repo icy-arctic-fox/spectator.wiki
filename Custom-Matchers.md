@@ -159,7 +159,7 @@ In other words, what makes the matcher succeed.
 struct MultipleOfMatcher < Spectator::Matchers::ValueMatcher(ExpectedType)
   # ...
 
-  private def failure_message_when_negated(actual : TestExpression(T)) : String forall T
+  private def failure_message_when_negated(actual : Spectator::TestExpression(T)) : String forall T
     "#{actual.label} is a multiple of #{expected.label}"
   end
 end
@@ -175,11 +175,11 @@ It should return true when the matcher isn't satisfied.
 struct MultipleOfMatcher < Spectator::Matchers::ValueMatcher(ExpectedType)
   # ...
 
-  private def does_not_match?(actual : TestExpression(T)) : Bool forall T
+  private def does_not_match?(actual : Spectator::TestExpression(T)) : Bool forall T
     # Condition that does not satisfy the matcher.
     actual.value % expected.value != 0
     # By default, this is defined as:
-    # `!match?(actual)`
+    # !match?(actual)
   end
 end
 ```
@@ -187,7 +187,43 @@ end
 Standard Matcher
 ----------------
 
-TODO
+Standard matchers are basically the same as value matchers except for one big difference: they don't have an expected value to work with.
+Other than that, all methods and their behavior are the same.
+Standard matchers can be used when a test value doesn't need to be checked against another value.
+
+For instance:
+
+```crystal
+struct OddMatcher < Spectator::Matchers::StandardMatcher
+  def description : String
+    "is odd"
+  end
+
+  private def match?(actual : Spectator::TestExpression(T)) : Bool forall T
+    actual.value % 2 == 1
+  end
+
+  private def failure_message(actual : Spectator::TestExpression(T)) : String forall T
+    "#{actual.label} is not odd"
+  end
+end
+```
+
+And of course, the other methods work as well:
+
+```crystal
+struct OddMatcher < Spectator::Matchers::StandardMatcher
+  # ...
+
+  private def failure_message_when_negated(actual : Spectator::TestExpression(T)) : String forall T
+    "#{actual.label} is odd"
+  end
+
+  private def does_not_match?(actual : Spectator::TestExpression(T)) : Bool forall T
+    actual.value % 2 == 0
+  end
+end
+```
 
 Matcher Inner-workings
 ======================
@@ -206,6 +242,11 @@ TODO
 
 Advanced Matchers
 =================
+
+TODO
+
+Testing Blocks
+--------------
 
 TODO
 
