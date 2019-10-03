@@ -53,6 +53,8 @@ expect(5).to_not be_a_multiple_of(2)
 ```
 
 Don't fret the details, they'll be explained below.
+All built-in matchers in Spectator follow this pattern.
+Check out the [Matchers](https://arctic-fox.gitlab.io/spectator/Spectator/Matchers.html) module to see how they're implemented.
 
 How it Works
 ============
