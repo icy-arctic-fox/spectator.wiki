@@ -1,5 +1,5 @@
 Spectator does not currently support a DSL for custom matchers like [RSpec does](https://relishapp.com/rspec/rspec-expectations/v/3-8/docs/custom-matchers/define-a-custom-matcher).
-For now, to implement a custom matcher, a sub-class of a `Matcher` should be made.
+For now, to implement a custom matcher, a sub-type of a `Matcher` should be made.
 There are utility classes that make this process easier for simple matchers.
 Most of the time, these can be used instead.
 
@@ -53,18 +53,63 @@ expect(5).to_not be_a_multiple_of(2)
 
 Don't fret the details, they'll be explained below.
 
+How it Works
+============
+
+All matchers are sub-types of a `Matcher` type.
+An instance of the matcher is created by DSL macros such as `eq()` and `contain()`.
+That instance is passed to an [expectation partial](Expectations) when `to` or `to_not` are called.
+At that point, the matcher is evaluated against the actual value.
+The matcher returns `MatchData`, which contains all information about the match.
+The matcher does not raise exceptions if a match fails, it merely reports information about the match.
+
+Test Values
+-----------
+
+Generally speaking, there are two values of interest when dealing with matchers: *actual* and *expected*.
+The *actual value* is captured by the `expect()` method and tested by the matcher.
+The *expected value* is used by the matcher for comparison.
+How the expected and actual value compare to each other is up to the matcher.
+An expected value might not be necessary if the matcher doesn't need it.
+For instance, an `is_odd?` matcher doesn't need an expected value.
+However, a `is_multiple_of(...)` would need an expected value.
+
+**Note:** There are cases where a matcher needs multiple values or a block.
+These cases are covered in [Advanced Matchers](#advanced-matchers).
+
+Test values in Spectator are more than just a value.
+They include a label as well.
+The label is the literal string used in the test code.
+For more information on labels, see [Expression Labels](Expression-Labels).
+Whenever the variables `expected` and `actual` are used, they're actually `TestExpression`s.
+These types have two properties: `value` and `label`.
+`value` is obviously the raw value, and `label` is the literal string from the spec.
+
 Creating a Simple Matcher
 =========================
 
-TODO
+Typically, matchers compare an actual value against some other value or expect a value to have some "quality."
+Spectator has sub-types of `Matcher` that simplify writing these matchers.
+The first is `ValueMatcher`, and the second is `StandardMatcher` (which `ValueMatcher` is based on).
 
 Value Matcher
 -------------
 
-TODO
+A value matcher is a matcher that checks some condition against an expected value.
+There is an emphasis on testing against some value.
+This is called the *expected value*.
+The *expected value* is passed into the initializer/constructor of the matcher.
+It is exposed to the matcher via the `expected` getter.
+There are two methods that must be defined when creating any value matcher: `match?` and `failure_message`.
 
-Matcher without an Expected Value
----------------------------------
+The `match?` method accepts the *actual* value being tested (the argument of the `expect()` call) as an argument.
+It should return true if the match is successful, or false if it isn't.
+The `failure_message` also takes the *actual* value as an argument.
+It returns a constructed string indicating why a match failed.
+This method will only be called if `match?` returns false.
+
+Standard Matcher
+----------------
 
 TODO
 
