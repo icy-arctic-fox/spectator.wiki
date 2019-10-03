@@ -1,4 +1,5 @@
 Spectator does not currently support a DSL for custom matchers like [RSpec does](https://relishapp.com/rspec/rspec-expectations/v/3-8/docs/custom-matchers/define-a-custom-matcher).
+However, the layout of matcher is very similar to RSpec.
 For now, to implement a custom matcher, a sub-type of a `Matcher` should be made.
 There are utility classes that make this process easier for simple matchers.
 Most of the time, these can be used instead.
@@ -16,14 +17,14 @@ struct MultipleOfMatcher(ExpectedType) < Spectator::Matchers::ValueMatcher(Expec
     "is a multiple of #{expected.label}"
   end
 
-  # Checks whether the matcher is satisifed with the expression given to it.
-  private def match?(actual : TestExpression(T)) : Bool forall T
+  # Checks whether the matcher is satisfied with the expression given to it.
+  private def match?(actual : Spectator::TestExpression(T)) : Bool forall T
     actual.value % expected.value == 0
   end
 
   # Message displayed when the matcher isn't satisfied.
   # The message should typically only contain the test expression labels.
-  private def failure_message(actual) : String
+  private def failure_message(actual : Spectator::TestExpression(T)) : String forall T
     "#{actual.label} is not a multiple of #{expected.label}"
   end
 
@@ -100,13 +101,84 @@ There is an emphasis on testing against some value.
 This is called the *expected value*.
 The *expected value* is passed into the initializer/constructor of the matcher.
 It is exposed to the matcher via the `expected` getter.
-There are two methods that must be defined when creating any value matcher: `match?` and `failure_message`.
+There are three methods that must be defined when creating any value matcher: `match?`, `failure_message`, and `description`.
 
 The `match?` method accepts the *actual* value being tested (the argument of the `expect()` call) as an argument.
 It should return true if the match is successful, or false if it isn't.
 The `failure_message` also takes the *actual* value as an argument.
 It returns a constructed string indicating why a match failed.
 This method will only be called if `match?` returns false.
+Lastly, `description` is a short description of what the matcher does.
+This is used for the one-liner syntax of it-blocks.
+It should be phrased as "it xxx" where *xxx* is the string returned by the `description` method.
+The expected value is usable, but the actual value is not.
+
+Here's an example:
+
+```crystal
+struct MultipleOfMatcher < Spectator::Matchers::ValueMatcher(ExpectedType)
+  # Describes what this matcher does.
+  def description : String
+    "is a multiple of #{expected.label}"
+  end
+
+  # This method defines what satisfies the matcher.
+  private def match?(actual : Spectator::TestExpression(T)) : Bool forall T
+    actual.value % expected.value == 0
+  end
+
+  # This method generates a string explaining
+  # why the actual value didn't satisfy the matcher.
+  private def failure_message(actual : Spectator::TestExpression(T)) : String forall T
+    # You will almost always want to use the labels instead of the values here.
+    "#{actual.label} is not a multiple of #{expected.label}"
+  end
+end
+```
+
+These are the minimum required methods for a value matcher.
+There is a problem though, by default negation isn't supported by the matcher.
+Trying to use negation will result in a compile-time error.
+
+```crystal
+expect(5).to_not be_a_multiple_of(2)
+```
+
+Results in: `Negation with MultipleOfMatcher is not supported.`
+
+To fix this, add a `failure_message_when_negated` method.
+This method is the opposite of `failure_message`.
+It should be phrased as what will cause the matcher to fail if the negation is used.
+In other words, what makes the matcher succeed.
+
+```crystal
+struct MultipleOfMatcher < Spectator::Matchers::ValueMatcher(ExpectedType)
+  # ...
+
+  private def failure_message_when_negated(actual : TestExpression(T)) : String forall T
+    "#{actual.label} is a multiple of #{expected.label}"
+  end
+end
+```
+
+By default, the `match?` method will still be called for negation, but its value flipped.
+If there should be a different behavior for negated matchers,
+override the `does_not_match?` method.
+It is the opposite of `match?` and accepts the same *actual* value as an argument.
+It should return true when the matcher isn't satisfied.
+
+```crystal
+struct MultipleOfMatcher < Spectator::Matchers::ValueMatcher(ExpectedType)
+  # ...
+
+  private def does_not_match?(actual : TestExpression(T)) : Bool forall T
+    # Condition that does not satisfy the matcher.
+    actual.value % expected.value != 0
+    # By default, this is defined as:
+    # `!match?(actual)`
+  end
+end
+```
 
 Standard Matcher
 ----------------
