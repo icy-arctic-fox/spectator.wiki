@@ -142,27 +142,20 @@ it "doesn't carry across tests" do
 end
 ```
 
-On the other hand, `let!` does not cache the value.
-It is recreated every time it is referenced.
+On the other hand, `let!` initializes the value before the test.
+The value is cached and reused..
 
 ```crystal
 let!(current_time) { Time.now }
 
-it "lazy evaluates" do
-  now = current_time
+it "evaluates immediately" do
   sleep 5
-  expect(current_time).to_not eq(now)
+  expect(current_time).to_not eq(Time.now)
 end
 ```
 
 The same name can be used in nested contexts.
 Doing so will override the outer context's.
-
-The `let` method also has an assignment variation that sets the value immediately.
-
-```crystal
-let now = Time.now
-```
 
 ## `described_class` and Implicit Subjects
 
