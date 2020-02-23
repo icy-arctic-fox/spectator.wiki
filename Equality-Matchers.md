@@ -49,7 +49,8 @@ expect(actual).to ne("foo") # false
 ## be
 
 Tests whether two things reference the same object.
-The `Reference#same?` method is used for this check.
+The `Reference#same?` method is used for this check when comparing instances of classes.
+For value types (structs and primitives), the values are compared only if the types are the same.
 
 ### Syntax
 
@@ -65,6 +66,9 @@ where `EXPECTED` is the desired reference.
 arr = [1, 2, 3]
 expect(arr).to be(arr) # true
 expect(arr.dup).to_not be(arr) # true
+
+value = 42
+expect(value).to be(42)
 ```
 
 ## be ==
