@@ -12,8 +12,8 @@ Spectator has condensed most of the functionality into just two types: Mock and 
 
 For detailed information about each type, please see their respective docs:
 
-[Mocks](Mocks)
-[Doubles](Doubles)
+- [Mocks](Mocks)
+- [Doubles](Doubles)
 
 Overview
 --------
