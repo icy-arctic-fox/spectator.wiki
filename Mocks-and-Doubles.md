@@ -12,8 +12,17 @@ Spectator has condensed most of the functionality into just two types: Mock and 
 
 For detailed information about each type, please see their respective docs:
 
-[Mocks](Mocks)
-[Doubles](Doubles)
+- [Mocks](Mocks)
+- [Doubles](Doubles)
+
+Additional docs:
+
+- [Stubs](Stubs)
+- [Expectations](Stub Expectations)
+- [Anonymous Doubles](Anonymous Doubles)
+- [Verifying Doubles](Verifying Doubles)
+- [Null objects](Null Objects)
+- [Spies](Spies)
 
 Overview
 --------
