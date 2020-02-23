@@ -12,8 +12,8 @@ Spectator has condensed most of the functionality into just two types: Mock and 
 
 For detailed information about each type, please see their respective docs:
 
-- [Mocks](Mocks)
-- [Doubles](Doubles)
+[Mocks](Mocks)
+[Doubles](Doubles)
 
 Overview
 --------
@@ -55,5 +55,43 @@ Spectator.describe "Mocks" do
 end
 ```
 
+Stubs are used to specify the behavior and return value of a method.
+Specifying a stub in the the mock or double definition will make it the default behavior.
+It is optional to provide a default implementation.
+The implementation can be defined (and changed) in the test, but the method must be defined with a stub.
+
+```crystal
+Spectator.describe "Mocks and doubles" do
+  double :my_double do
+    stub answer : Int32 # Return type required, otherwise nil is assumed.
+  end
+
+  specify "the answer to everything" do
+    dbl = double(:my_double)
+    allow(dbl).to receive(:answer).and_return(42)
+    expect(dbl.answer).to eq(42)
+  end
+end
+```
+
 **Note:** It is important to remember to stub all methods of a mock that are used.
 Not doing so may produce unexpected results since the original method will be called.
+For instance, the following does not work:
+
+```crystal
+class MyType
+  def answer
+    123
+  end
+end
+
+Spectator.describe "Mocks" do
+  mock MyType do; end
+
+  specify "the answer to everything" do
+    m = MyType.new
+    allow(m).to receive(:answer).and_return(42)
+    expect(m.answer).to eq(42) # Fails - m.answer is 123
+  end
+end
+```
