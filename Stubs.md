@@ -201,6 +201,27 @@ it "calls the original" do
 end
 ```
 
+### Short-hand for Multiple Stubs
+
+The `receive_messages()` method can be used to quickly define multiple stubs and their return values.
+For instance:
+
+```crystal
+double :my_double do
+  stub method_a : Symbol
+  stub method_b : Int32
+  stub method_c : String
+end
+
+it "does something" do
+  dbl = double(:my_double)
+  allow(dbl).to receive_messages(method_a: :foo, method_b: 42, method_c: "foobar")
+  expect(dbl.method_a).to eq(:foo)
+  expect(dbl.method_b).to eq(42)
+  expect(dbl.method_c).to eq("foobar")
+end
+```
+
 ### Custom Implementation
 
 Sometimes a stub needs to do something a bit more advanced, or something that isn't supported natively by Spectator.
