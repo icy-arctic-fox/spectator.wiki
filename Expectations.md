@@ -69,3 +69,5 @@ expect { subject.odd? }.to be_true
 ```
 
 When using the short-hand syntax, the [subject](Subject#subject) is always used.
+
+If you need to test an expectation after the example finishes, check out [deferred expectations](Deferred Expectations).
