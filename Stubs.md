@@ -1,0 +1,216 @@
+Stubs define how a method should act during a test.
+Typically, stubs are simple one-liners that return a value or perform a simple action.
+However, that doesn't mean that can't be more advanced.
+
+Declaring a Stub
+----------------
+
+Stubs must be declared in the `double` and `mock` blocks before they can be used.
+For instance:
+
+```crystal
+double :my_double do
+  stub answer : Int32
+end
+```
+
+Stubs are declared similar to an abstract method.
+The declaration takes the form:
+
+```crystal
+stub method_name(arguments) : ReturnType
+```
+
+The return type must be specified.
+If omitted, it is assumed to be nil.
+
+**Note:** If a stub has no implementation, and an attempt is made to call it, an error will be raised.
+
+### Default Implementation
+
+Stubs can have a default implementation.
+The default implementation is called when no other implementations have been given for the stub.
+This can reduce the amount of code written.
+To define a default implementation, provide a method body to the stub declaration.
+The return type can be omitted in this case.
+
+```crystal
+stub answer { 42 }
+```
+
+For multiple lines, use the `do ... end` syntax.
+
+```crystal
+stub answer do
+  # Some complicated computation
+  42
+end
+```
+
+Default implementations can reference the [subject, values defined with `let` and `let!`](Subject), and [helper methods](Helper Methods).
+
+Implementing a Stub
+-------------------
+
+After a stub has been declared, it can be implemented in a test (or a [hook](Hooks)).
+This syntax follows [RSpec's](https://relishapp.com/rspec/rspec-mocks/v/3-8/docs/configuring-responses).
+
+The `allow()` method is used to specify which double/mock to operate on.
+Then the stub can be implemented by "allowing" the double/mock to receive the method call.
+This is done with the `receive()` method.
+Lastly, an action should be defined - what the stub will do.
+There are various methods that define a stub's behavior.
+They are covered belowed.
+Finally an example:
+
+```crystal
+dbl = double(:my_double)
+allow(dbl).to receive(:answer).and_return(42)
+```
+
+In the above example, a double `dbl` is created based on a previously defined double `:my_double`.
+Then an implementation for the `:answer` stub is defined to return 42.
+The `allow()` method only implements the stub on the instance `dbl`.
+Now if anything calls `answer()` on `dbl`, 42 will be returned.
+The stub's implementation will be active just for the test it is defined for.
+If you don't want to reimplement the stub for multiple tests, consider using a default implementation.
+
+```crystal
+it "does something" do
+  dbl = double(:my_double)
+  allow(dbl).to receive(:answer).and_return(42)
+  expect(dbl.answer).to eq(42)
+end
+```
+
+Omitting the implementation method (e.g. `and_return`) will default to returning nil.
+
+```crystal
+it "does something" do
+  dbl = double(:my_double)
+  allow(dbl).to receive(:do_something)
+  expect(dbl.do_something).to be_nil
+end
+```
+
+### `and_return`
+
+The `and_return()` method implements the stub by having it return a value.
+The type of value returned must match the return type in the stub's declaration.
+
+```crystal
+double :my_double do
+  stub to_s : String
+end
+
+it "adds two numbers" do
+  dbl = double(:my_double)
+  allow(dbl).to receive(:to_s).and_return("foobar")
+  expect(dbl.to_s).to eq("foobar")
+end
+```
+
+Mutliple arguments can be provided to `and_return()`.
+In this case, consecutive calls to the stub will return the next argument.
+When called more times than there are arguments, the last argument will be repeated.
+
+```crystal
+it "does something" do
+  dbl = double(:my_double)
+  allow(dbl).to receive(:to_s).and_return("foo", "bar", "baz")
+  expect(dbl.to_s).to eq("foo")
+  expect(dbl.to_s).to eq("bar")
+  expect(dbl.to_s).to eq("baz")
+  expect(dbl.to_s).to eq("baz")
+end
+```
+
+Lastly, providing no arguments will have the stub return nil.
+
+```crystal
+it "does something" do
+  dbl = double(:my_double)
+  allow(dbl).to receive(:do_something).and_return
+  expect(dbl.do_something).to be_nil
+end
+```
+
+### `and_raise`
+
+The `and_raise()` method implements the stub by having it raise an error.
+There are three variants of this method.
+
+```crystal
+and_raise(exception)
+and_raise(message)
+and_raise(exception_type, *args)
+```
+
+**Note:** The return type for these stubs can be anything.
+
+The first, `and_raise(exception)` takes an already initialized exception and raises it.
+
+```crystal
+it "raises an error" do
+  dbl = double(:my_double)
+  allow(dbl).to receive(:oops).and_raise(DivisionByZeroError.new)
+  expect { dbl.oops }.to raise_error(DivisionByZeroError)
+end
+```
+
+The second variant, `and_raise(message)` takes a string and raises an `Exception` with the message set to the string.
+
+```crystal
+it "raises an error" do
+  dbl = double(:my_double)
+  allow(dbl).to receive(:oops).and_raise("Something broke")
+  expect { dbl.oops }.to raise_error(/Something broke/)
+end
+```
+
+And the last variant, `and_raise(exception_type, *args)` creates the given type with optional arguments and raises it.
+
+```crystal
+it "raises an error" do
+  dbl = double(:my_double)
+  allow(dbl).to receive(:oops).and_raise(ArgumentError, "Size must be > 0")
+  expect { dbl.oops }.to raise_error(ArgumentError, /Size/)
+end
+```
+
+### `and_call_original`
+
+The `and_call_original()` method tells a stub to call the original implementation of the method.
+This is typically used with [mocks](Mocks) and specific combinations of arguments.
+
+```crystal
+class MyType
+  def foo
+    "foo"
+  end
+end
+
+mock MyType do
+  stub foo
+end
+
+it "calls the original" do
+  instance = MyType.new
+  allow(instance).to receive(:foo).and_call_original
+  expect(instance.foo).to eq("foo")
+end
+```
+
+### Custom Implementation
+
+Sometimes a stub needs to do something a bit more advanced, or something that isn't supported natively by Spectator.
+This can be achieved by providing a block to the `receive()` method.
+The contents of the block will be executed when the stub is called.
+
+```crystal
+it "does something" do
+  dbl = double(:my_double)
+  allow(dbl).to receive(:foo) { "foo" }
+  expect(dbl.foo).to eq("foo")
+end
+```
