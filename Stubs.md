@@ -304,7 +304,9 @@ it "does something" do
   dbl = double(:my_double)
   allow(dbl).to receive(:do_something).with(Int32).and_return(42)
   allow(dbl).to receive(:do_something).with(String).and_return("foobar")
+  allow(dbl).to receive(:do_something).with(/hi/).and_return("hello there")
   expect(dbl.do_something(1)).to eq(42)
   expect(dbl.do_something("foo")).to eq("foobar")
+  expect(dbl.do_something("hi there")).to eq("hello there")
 end
 ```
