@@ -1,6 +1,6 @@
 Mocks and doubles can have expectations performed on them.
 In RSpec, this is known as a [Spy](https://relishapp.com/rspec/rspec-mocks/v/3-8/docs/basics/spies).
-In Spectator, this is functionality built-in to all doubles and mocked types.
+In Spectator, this is functionality built into all doubles and mocked types.
 
 `have_received`
 ---------------
