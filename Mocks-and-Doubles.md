@@ -22,7 +22,6 @@ Additional docs:
 - [Anonymous Doubles](Anonymous Doubles)
 - [Verifying Doubles](Verifying Doubles)
 - [Null objects](Null Objects)
-- [Spies](Spies)
 
 Overview
 --------
