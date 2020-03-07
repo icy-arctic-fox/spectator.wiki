@@ -214,3 +214,97 @@ it "does something" do
   expect(dbl.foo).to eq("foo")
 end
 ```
+
+Arguments
+---------
+
+Stubs can accept arguments.
+They can even have type restrictions on arguments.
+Arguments can be used in the default implementation without block arguments.
+
+```crystal
+double :my_double do
+  stub add(a, b) { a + b }
+end
+```
+
+By default, when defining the implementation of a stub, arguments are ignored.
+For instance:
+
+```crystal
+it "adds two numbers" do
+  dbl = double(:my_double)
+  allow(dbl).to receive(:add).and_return(7)
+  expect(dbl.add(1, 2)).to eq(7)
+end
+```
+
+Notice how the arguments weren't used add all (otherwise the answer might have been 3).
+Sometimes, it is necessary for a stub to behave differently when given specific arguments.
+That is where the `with()` method comes in.
+It accepts any arguments that are expected to be received with the method call.
+This allows defining different behavior based on arguments.
+
+```crystal
+double :my_double do
+  stub do_something(arg) { arg } # Return the argument by default.
+end
+
+it "does something" do
+  dbl = double(:my_double)
+  allow(dbl).to receive(:do_something).with(1).and_return(42)
+  allow(dbl).to receive(:do_something).with(2).and_return(22)
+  expect(dbl.do_something(1)).to eq(42)
+  expect(dbl.do_something(2)).to eq(22)
+end
+```
+
+This can be used in conjunction with the `and_call_original` to fallback to the default implementation for specific arguments.
+
+```crystal
+double :my_double do
+  stub do_something(arg) { arg } # Return the argument by default.
+end
+
+it "does something" do
+  dbl = double(:my_double)
+  allow(dbl).to receive(:do_something).with(1).and_return(42)
+  allow(dbl).to receive(:do_something).with(2).and_call_original
+  expect(dbl.do_something(1)).to eq(42)
+  expect(dbl.do_something(2)).to eq(2)
+end
+```
+
+Alternatively, a default can be given that doesn't match arguments, by omitting the `with()` method.
+
+```crystal
+double :my_double do
+  stub do_something(arg) { arg } # Return the argument by default.
+end
+
+it "does something" do
+  dbl = double(:my_double)
+  allow(dbl).to receive(:do_something).with(1).and_return(42)
+  allow(dbl).to receive(:do_something).and_return(22)
+  expect(dbl.do_something(1)).to eq(42)
+  expect(dbl.do_something(2)).to eq(22)
+  expect(dbl.do_something(3)).to eq(22)
+end
+```
+
+The arguments are checked using the case equality operator `===`.
+This allows for basic pattern matching with arguments.
+
+```crystal
+double :my_double do
+  stub do_something(arg) { arg } # Return the argument by default.
+end
+
+it "does something" do
+  dbl = double(:my_double)
+  allow(dbl).to receive(:do_something).with(Int32).and_return(42)
+  allow(dbl).to receive(:do_something).with(String).and_return("foobar")
+  expect(dbl.do_something(1)).to eq(42)
+  expect(dbl.do_something("foo")).to eq("foobar")
+end
+```
