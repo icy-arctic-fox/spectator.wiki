@@ -65,5 +65,7 @@ Items checked off are implemented.
 - [X] [change.by_at_least](Other-Matchers#change)
 - [X] [change.by_at_most](Other-Matchers#change)
 - [X] [have_attributes](Other-Matchers#have_attributes)
+- [X] [have_received](Stub-Expectations#have_received)
+- [X] [receive](Stub-Expectations#receive)
 - [ ] and
 - [ ] or
