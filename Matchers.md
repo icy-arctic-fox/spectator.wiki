@@ -33,3 +33,4 @@ For a list of available matchers and what they do, check the links below.
 - [Misc.](Other-Matchers)
 - [Compound](Compound-Matchers)
 - [Predicate](Predicate-Matchers)
+- [Stubs](Stub-Expectations)
