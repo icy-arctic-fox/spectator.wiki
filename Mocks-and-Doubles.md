@@ -18,10 +18,10 @@ For detailed information about each type, please see their respective docs:
 Additional docs:
 
 - [Stubs](Stubs)
-- [Expectations](Stub Expectations)
-- [Anonymous Doubles](Anonymous Doubles)
-- [Verifying Doubles](Verifying Doubles)
-- [Null objects](Null Objects)
+- [Expectations](Stub-Expectations)
+- [Anonymous Doubles](Anonymous-Doubles)
+- [Verifying Doubles](Verifying-Doubles)
+- [Null objects](Null-Objects)
 
 Overview
 --------
