@@ -271,7 +271,7 @@ double :my_double do
   stub do_something(arg) { arg } # Return the argument by default.
 end
 
-it "does something" do
+it "does basic matching" do
   dbl = double(:my_double)
   allow(dbl).to receive(:do_something).with(1).and_return(42)
   allow(dbl).to receive(:do_something).with(2).and_return(22)
@@ -287,7 +287,7 @@ double :my_double do
   stub do_something(arg) { arg } # Return the argument by default.
 end
 
-it "does something" do
+it "can call the original" do
   dbl = double(:my_double)
   allow(dbl).to receive(:do_something).with(1).and_return(42)
   allow(dbl).to receive(:do_something).with(2).and_call_original
@@ -303,10 +303,10 @@ double :my_double do
   stub do_something(arg) { arg } # Return the argument by default.
 end
 
-it "does something" do
+it "falls back to the default" do
   dbl = double(:my_double)
-  allow(dbl).to receive(:do_something).with(1).and_return(42)
   allow(dbl).to receive(:do_something).and_return(22)
+  allow(dbl).to receive(:do_something).with(1).and_return(42)
   expect(dbl.do_something(1)).to eq(42)
   expect(dbl.do_something(2)).to eq(22)
   expect(dbl.do_something(3)).to eq(22)
@@ -321,7 +321,7 @@ double :my_double do
   stub do_something(arg) { arg } # Return the argument by default.
 end
 
-it "does something" do
+it "does advanced matching" do
   dbl = double(:my_double)
   allow(dbl).to receive(:do_something).with(Int32).and_return(42)
   allow(dbl).to receive(:do_something).with(String).and_return("foobar")
