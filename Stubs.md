@@ -103,19 +103,19 @@ double :my_double do
   stub to_s : String
 end
 
-it "adds two numbers" do
+it "stringifies" do
   dbl = double(:my_double)
   allow(dbl).to receive(:to_s).and_return("foobar")
   expect(dbl.to_s).to eq("foobar")
 end
 ```
 
-Mutliple arguments can be provided to `and_return()`.
+Multiple arguments can be provided to `and_return()`.
 In this case, consecutive calls to the stub will return the next argument.
 When called more times than there are arguments, the last argument will be repeated.
 
 ```crystal
-it "does something" do
+it "returns gibberish" do
   dbl = double(:my_double)
   allow(dbl).to receive(:to_s).and_return("foo", "bar", "baz")
   expect(dbl.to_s).to eq("foo")
@@ -128,7 +128,7 @@ end
 Lastly, providing no arguments will have the stub return nil.
 
 ```crystal
-it "does something" do
+it "returns nil" do
   dbl = double(:my_double)
   allow(dbl).to receive(:do_something).and_return
   expect(dbl.do_something).to be_nil
