@@ -27,7 +27,7 @@ This means that the same instance/value in the `subject` block is used everywher
 It is also lazy-initialized, so the subject is not created until it is first referenced.
 
 ```crystal
-subject { Time.now }
+subject { Time.utc }
 
 it "uses the same instance" do
   now = subject
@@ -116,7 +116,7 @@ The value is lazy-evaluated - meaning that it is only created on the first refer
 When using `let`, the value is cached, so the same value is returned with consecutive calls.
 
 ```crystal
-let(current_time) { Time.now }
+let(current_time) { Time.utc }
 
 it "lazy evaluates" do
   now = current_time
@@ -146,11 +146,11 @@ On the other hand, `let!` initializes the value before the test.
 The value is cached and reused..
 
 ```crystal
-let!(current_time) { Time.now }
+let!(current_time) { Time.utc }
 
 it "evaluates immediately" do
   sleep 5
-  expect(current_time).to_not eq(Time.now)
+  expect(current_time).to_not eq(Time.utc)
 end
 ```
 
