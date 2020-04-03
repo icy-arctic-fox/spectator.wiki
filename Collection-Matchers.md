@@ -101,7 +101,7 @@ contain_exactly(ITEM_1, ITEM_2, ..., ITEM_N).in_order
 contain_exactly(ITEM_1, ITEM_2, ..., ITEM_N).in_any_order
 ```
 
-The `.in_order` modifier is the default behavior when none is specified. The `.in_any_order` modifier does what you expect, and allows the collection to match elements in any order, but all elements must be present.
+The `.in_any_order` modifier is the default behavior when none is specified. The `.in_any_order` modifier does what you expect, and allows the collection to match elements in any order, but all elements must be present.
 
 ### Examples
 
@@ -135,7 +135,7 @@ match_array(ARRAY).in_order
 match_array(ARRAY).in_any_order
 ```
 
-The `.in_order` modifier is the default behavior when none is specified. The `.in_any_order` modifier does what you expect, and allows the collection to match elements in any order, but all elements must be present.
+The `.in_any_order` modifier is the default behavior when none is specified. The `.in_any_order` modifier does what you expect, and allows the collection to match elements in any order, but all elements must be present.
 
 ### Examples
 
