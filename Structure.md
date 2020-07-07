@@ -281,7 +281,10 @@ Spectator.describe String do
     subject { string.upcase }
 
     # Short-hand for one-liner.
-    it is_expected.to be("FOOBAR")
+    it { is_expected.to eq("FOOBAR") }
+
+    # Another variant.
+    it { should eq("FOOBAR") }
   end
 end
 ```
