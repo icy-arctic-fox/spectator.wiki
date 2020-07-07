@@ -62,8 +62,8 @@ Instead, `is_expected` can be used.
 
 ```crystal
 # These two are identical!
-expect(subject).to eq("foo")
-is_expected.to eq("foo")
+expect(subject).to eq(42)
+is_expected.to eq(42)
 ```
 
 This also makes "it shorthand" syntax even more useful.
@@ -78,19 +78,19 @@ Code can be reduced even more when using subjects.
 These are all functionally equivalent:
 
 ```crystal
-expect(subject).to eq("foo")
-is_expected.to eq("foo")
-should eq("foo")
-is("foo")
+expect(subject).to eq(42)
+is_expected.to eq(42)
+should eq(42)
+is(42)
 ```
 
 And the same with negated matching:
 
 ```crystal
-expect(subject).to_not eq("foo")
-is_expected.to_not eq("foo")
-should_not eq("foo")
-is_not("foo")
+expect(subject).to_not eq(42)
+is_expected.to_not eq(42)
+should_not eq(42)
+is_not(42)
 ```
 
 ## `let` and `let!`
