@@ -206,6 +206,23 @@ Spectator.describe MyShard::Models::User do
 end
 ```
 
+## `super`
+
+The `super` keyword can be used to modify the subject from the outer context.
+For instance:
+
+```crystal
+describe "outer" do
+  subject { foo.to_s }
+
+  describe "nested" do
+    subject { super.upcase }
+
+    it { should eq("FOOBAR") }
+  end
+end
+```
+
 ## Putting it all Together
 
 ```crystal
