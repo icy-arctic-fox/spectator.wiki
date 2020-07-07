@@ -71,15 +71,16 @@ This also makes "it shorthand" syntax even more useful.
 ```crystal
 subject { "foobar" }
 
-it is_expected.to start_with(/foo/)
+it { is_expected.to start_with(/foo/) }
 ```
 
 Code can be reduced even more when using subjects.
-These three are functionally equivalent:
+These are all functionally equivalent:
 
 ```crystal
 expect(subject).to eq("foo")
 is_expected.to eq("foo")
+should eq("foo")
 is("foo")
 ```
 
@@ -88,6 +89,7 @@ And the same with negated matching:
 ```crystal
 expect(subject).to_not eq("foo")
 is_expected.to_not eq("foo")
+should_not eq("foo")
 is_not("foo")
 ```
 
