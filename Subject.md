@@ -145,7 +145,7 @@ end
 ```
 
 On the other hand, `let!` initializes the value before the test.
-The value is cached and reused..
+The value is cached and reused.
 
 ```crystal
 let!(current_time) { Time.utc }
