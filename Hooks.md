@@ -222,6 +222,9 @@ end
 When mixed with the other "each" and "all" hooks,
 `around_each` starts execution after `before_each` and finishes execution before `after_each`.
 
+**NOTE:** In v0.10.0 this behavior will be changed to match the [behavior of RSpec](https://relishapp.com/rspec/rspec-core/v/3-9/docs/hooks/around-hooks#per-example-hooks-are-wrapped-by-the-%60around%60-hook).
+`around_each` hooks will start before `before_each` and finish after `after_each`.
+
 ```crystal
 describe Something do
   before_all { DB.setup } # 1
