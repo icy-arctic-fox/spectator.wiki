@@ -40,6 +40,7 @@ expect("foobar").to contain('a', 'b', 'c')    # false
 ## contain_elements
 
 Checks that a string contains some set of sub-strings or characters.
+This behaves the same as [contain](#contain), but takes an array of elements as an argument.
 
 ### Syntax
 
