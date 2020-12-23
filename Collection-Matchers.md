@@ -1,7 +1,7 @@
 These matchers operate on a collection of values.
 Typically this is an `Array`, `Tuple`, `Hash` or similar type.
 
-[contain](#contain) | [have](#have) | [contain_exactly](#contain_exactly) | [match_array](#match_array) | [start_with](#start_with) | [end_with](#end_with) | [be_empty](#be_empty) | [have_key](#have_key) | [have_value](#have_value) | [be_within](#be_within) | [all](#all)
+[contain](#contain) | [contain_elements](#contain_elements) | [have](#have) | [have_elements](#have_elements) | [contain_exactly](#contain_exactly) | [match_array](#match_array) | [start_with](#start_with) | [end_with](#end_with) | [be_empty](#be_empty) | [have_key](#have_key) | [have_value](#have_value) | [be_within](#be_within) | [all](#all)
 
 ## contain
 
@@ -38,6 +38,30 @@ And searching for multiple items to exist:
 expect(%i[a b c]).to contain(:a, :b)          # true
 expect([1, 2, 3]).to contain(4, 5)            # false
 expect({1, "foo", :bar}).to contain(1, :bar)  # true
+```
+
+## contain_elements
+
+Checks that some collection contains a set of specific values.
+The `#includes?` method is used for this check.
+This matcher behaves the same as [contain](#contain), but takes an array as an argument.
+
+### Syntax
+
+Any compatible element type can be searched for.
+
+```crystal
+contain_elements([ITEM_1, ITEM_2, ITEM_3, ..., ITEM_N])
+```
+
+### Examples
+
+Enumerable types check whether an item is in it.
+
+```crystal
+expect(%i[a b c]).to contain_elements([:a, :b])          # true
+expect([1, 2, 3]).to contain_elements([4, 5])            # false
+expect({1, "foo", :bar}).to contain_elements([1, :bar])  # true
 ```
 
 ## have
@@ -77,6 +101,28 @@ expect([1, 2, 3]).to have(1, 2)            # true
 expect({:a, 'b', 3}).to have(Symbol, Char) # true
 expect(%w(foo bar)).to have(/bar/, /baz/)  # false
 expect(%i[a b c]).to have(:a, Int32)       # false
+```
+
+## have_elements
+
+Checks whether a collection contains a set of items that satisfies some criteria.
+The `===` operator is used for this check.
+This allows for things like regular expressions, types, and plain values to be used for comparison.
+This matcher behaves the same as [have](#have), but takes an array as an argument.
+
+### Syntax
+
+```crystal
+have_elements([ITEM_1, ITEM_2, ... ITEM_N])
+```
+
+### Examples
+
+```crystal
+expect([1, 2, 3]).to have_elements([1, 2])            # true
+expect({:a, 'b', 3}).to have_elements([Symbol, Char]) # true
+expect(%w(foo bar)).to have_elements([/bar/, /baz/])  # false
+expect(%i[a b c]).to have_elements([:a, Int32])       # false
 ```
 
 ## contain_exactly
