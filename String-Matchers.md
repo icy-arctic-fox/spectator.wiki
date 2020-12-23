@@ -1,6 +1,6 @@
 These matchers operate on strings.
 
-[contain](#contain) | [have](#have) | [match](#match) | [start_with](#start_with) | [end_with](#end_with) | [be_empty](#be_empty)
+[contain](#contain) | [contain_elements](#contain_elements) | [have](#have) | [have_elements](#have_elements) | [match](#match) | [start_with](#start_with) | [end_with](#end_with) | [be_empty](#be_empty)
 
 ## contain
 
@@ -37,10 +37,38 @@ expect("fizzbuzz").to contain("fizz", "buzz") # true
 expect("foobar").to contain('a', 'b', 'c')    # false
 ```
 
+## contain_elements
+
+Checks that a string contains some set of sub-strings or characters.
+
+### Syntax
+
+```crystal
+contain_elements([SUBSTRING_1, SUBSTRING_2, ..., SUBSTRING_N])
+contain_elements([CHARACTER_1, CHARACTER_2, ..., CHARACTER_N])
+```
+
+### Examples
+
+Strings can be checked for sub-strings and characters.
+
+```crystal
+expect("foobar").to contain(["foo", "bar"]) # true
+expect("foobar").to contain(["bar", "baz"]) # false
+expect("foobar").to contain(['f', 'o'])     # true
+expect("foobar").to contain(['y', 'z'])     # false
+```
+
 ## have
 
 Checks that a string contains some sub-string or character.
 This is identical to [contain](#contain).
+
+
+## have_elements
+
+Checks that a string contains some set of sub-strings or characters.
+This is identical to [contain_elements](#contain_elements).
 
 ## match
 
