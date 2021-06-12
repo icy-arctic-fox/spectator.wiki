@@ -106,17 +106,4 @@ given x1 = 0, y1 = 0, x2 = 3, y2 = 4 do
 end
 ```
 
-Each expression in the given block is converted to it's own example.
-That is, Spectator creates an example (`it` block) with the expression in it.
-The expression should be an expectation.
-For readability, the expression can start with `it`.
-
-```crystal
-subject(user) { User.new(first, last) }
-subject { user.name }
-
-given first = "Bob", last = "Ross" do
-  it is_expected.to start_with("Bob")
-  it is_expected.to end_with("Ross")
-end
-```
+Each `given` block is its own example.
