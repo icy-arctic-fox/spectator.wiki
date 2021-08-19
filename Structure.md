@@ -194,7 +194,7 @@ end
 See the documentation on [sample](Sample-Values) for more information.
 
 Another special context is used to DRY up tests dramatically.
-The `given` keyword is used for this.
+The `provided` keyword is used for this.
 There are some cases where a few input values can determine how multiple methods behave.
 However, writing all of these with with nested contexts and subjects gets very repetitive.
 
@@ -205,24 +205,24 @@ Spectator.describe User do
   subject(user) { User.new(age) }
 
   # Each expression in the `given` block is its own test.
-  given age = 10 do
+  provided age: 10 do
     expect(user.can_drive?).to be_false
     expect(user.can_vote?).to be_false
   end
 
-  given age = 16 do
+  provided age: 16 do
     expect(user.can_drive?).to be_true
     expect(user.can_vote?).to be_false
   end
 
-  given age = 18 do
+  provided age: 18 do
     expect(user.can_drive?).to be_true
     expect(user.can_vote?).to be_true
   end
 end
 ```
 
-See the documentation on [given](Given-Syntax) for more information.
+See the documentation on [provided](Concise-Syntax) for more information.
 
 ## Examples
 
@@ -283,7 +283,7 @@ Spectator.describe String do
     # Short-hand for one-liner.
     it { is_expected.to eq("FOOBAR") }
 
-    # Another variant.
+    # Another variant, must `require spectator/should`.
     it { should eq("FOOBAR") }
   end
 end
