@@ -10,6 +10,7 @@ Output from `-h`:
     -e, --example STRING             Run examples whose full nested names include STRING
     -l, --line LINE                  Run examples whose line matches LINE
     --location FILE:LINE             Run the example at line 'LINE' in the file 'FILE', multiple allowed
+    --tag TAG                        Run examples with the specified TAG, or exclude examples by adding ~ before the TAG.
     -v, --verbose                    Verbose output using document formatter
     -h, --help                       Show this help
     -p, --profile                    Display the 10 slowest specs
