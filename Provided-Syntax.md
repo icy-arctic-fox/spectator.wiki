@@ -1,6 +1,6 @@
 There are some situations that take one or more inputs and produce multiple outputs based on those inputs.
 These situations can be very tedious to write and hard to follow when reading a spec.
-This is the case that the `given` syntax handles.
+This is the case that the `provided` syntax handles.
 It is a very concise syntax that drastically shortens the amount of code needed.
 
 Take the following example:
@@ -73,22 +73,22 @@ end
 
 Even with [subjects](Subject), it is very verbose for testing such a small feature.
 There's also a lot of repetition.
-Let's DRY it up with `given`.
+Let's DRY it up with `provided`.
 
 ```crystal
 subject(user) { User.new(age) }
 
-given age = 10 do
+provided age: 10 do
   expect(user.can_drive?).to be_false
   expect(user.can_vote?).to be_false
 end
 
-given age = 16 do
+provided age: 16 do
   expect(user.can_drive?).to be_true
   expect(user.can_vote?).to be_false
 end
 
-given age = 18 do
+provided age: 18 do
   expect(user.can_drive?).to be_true
   expect(user.can_vote?).to be_true
 end
@@ -96,14 +96,14 @@ end
 
 Short and sweet.
 
-One or more assignments can follow the `given` keyword.
+One or more assignments can follow the `provided` keyword.
 
 ```crystal
 subject(distance) { Point.distance_between(x1, y1, x2, y2) }
 
-given x1 = 0, y1 = 0, x2 = 3, y2 = 4 do
+provided x1: 0, y1: 0, x2: 3, y2: 4 do
   expect(distance).to eq(5)
 end
 ```
 
-Each `given` block is its own example.
+Each `provided` block is its own example.
