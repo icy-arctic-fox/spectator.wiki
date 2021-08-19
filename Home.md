@@ -26,7 +26,7 @@ Choose one of the sections below to get started.
 - [Helper Methods](Helper-Methods)
 - [Sample Values](Sample-Values)
 - [Mocks and Doubles](Mocks-and-Doubles)
-- [Concise Syntax](Given-Syntax)
+- [Concise Syntax](Concise-Syntax)
 - [Command Line Usage](Command-Line-Usage)
 - [Configuration](Configuration)
 - [Should Syntax](Should)
