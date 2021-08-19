@@ -109,6 +109,11 @@ It includes expectation details and test values.
 
 To output in [TAP format](https://testanything.org/), specify the `--tap` option.
 
+To produce an HTML report, use the `--html_output OUTPUT_DIR` option.
+The `OUTPUT_DIR` is a directory to place the generated report in.
+This can simply be `.` for the current directory.
+The generated HTML file will be called `output.html`.
+
 To produce a JUnit report, use the `--junit_output OUTPUT_DIR` option.
 The `OUTPUT_DIR` is a directory to place the generated report in.
 This can simply be `.` for the current directory.
