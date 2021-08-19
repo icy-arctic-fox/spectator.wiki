@@ -220,10 +220,7 @@ end
 ```
 
 When mixed with the other "each" and "all" hooks,
-`around_each` starts execution after `before_each` and finishes execution before `after_each`.
-
-**NOTE:** In v0.10.0 this behavior will be changed to match the [behavior of RSpec](https://relishapp.com/rspec/rspec-core/v/3-9/docs/hooks/around-hooks#per-example-hooks-are-wrapped-by-the-%60around%60-hook).
-`around_each` hooks will start before `before_each` and finish after `after_each`.
+`around_each` starts execution before `before_each` and finishes execution after `after_each`.
 
 ```crystal
 describe Something do
@@ -307,15 +304,15 @@ Hooks and conditions run in the following order:
 ```crystal
 Spectator.describe String do
   before_all { puts "outer before_all"  } # 1
-  before_each { puts "outer before_each" } # 3
+  before_each { puts "outer before_each" } # 5
 
   after_all { puts "outer after_all" } # 17
-  after_each { puts "outer after_each" } # 15
+  after_each { puts "outer after_each" } # 13
 
   around_each do |proc|
-    puts "outer around_each begin" # 5
+    puts "outer around_each begin" # 3
     proc.call
-    puts "outer around_each end" # 13
+    puts "outer around_each end" # 15
   end
 
   pre_condition { puts "outer pre_condition" } # 7
@@ -323,15 +320,15 @@ Spectator.describe String do
 
   describe "#foo" do
     before_all { puts "inner before_all" } # 2
-    before_each { puts "inner before_each" } # 4
+    before_each { puts "inner before_each" } # 6
 
     after_all { puts "inner after_all" } # 16
-    after_each { puts "inner after_each" } # 14
+    after_each { puts "inner after_each" } # 12
 
     around_each do |proc|
-      puts "inner around_each begin" # 6
+      puts "inner around_each begin" # 4
       proc.call
-      puts "inner around_each end" # 12
+      puts "inner around_each end" # 14
     end
 
     pre_condition { puts "inner pre_condition" } # 8
@@ -349,19 +346,19 @@ Output:
 ```text
 outer before_all
 inner before_all
-outer before_each
-inner before_each
 outer around_each begin
 inner around_each begin
+outer before_each
+inner before_each
 outer pre_condition
 inner pre_condition
 example code
 inner post_condition
 outer post_condition
-inner around_each end
-outer around_each end
 inner after_each
 outer after_each
+inner around_each end
+outer around_each end
 inner after_all
 outer after_all
 ```
