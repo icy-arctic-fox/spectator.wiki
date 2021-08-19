@@ -49,11 +49,42 @@ Spectator.configure do |config|
   config.profile                    # Displays profiling information.
   config.profile = true             # Enables or disables displaying profiling information.
 
+  config.before_suite do            # Runs a block of code before the test suite.
+  end
+
+  config.after_suite do             # Runs a block of code after the test suite.
+  end
+
+  config.before_all do              # Runs a block of code before all top-level group.
+  end
+
+  config.after_all do               # Runs a block of code after each top-level group.
+  end
+
+  config.before_each do |example|   # Runs a block of code before each example.
+  end
+
+  config.after_each do |example|    # Runs a block of code after each example.
+  end
+
+  config.around_each do |example|   # Runs a block of code around each example.
+    example.call
+  end
+
   config.add_example_filter(filter) # Adds a test filter.
 
   config.formatter = formatter      # Sets the primary output formatter.
   config.add_formatter(formatter)   # Adds a secondary output formatter.
+
+  # Specifies one or more tags to constrain running examples to.
+  config.filter_run_including :tag, tag2: "value"
+
+  # Specifies one or more tags to exclude from running examples.
+  config.filter_run_excluding :tag, tag2: "value"
+
+  # Specifies one or more tags to filter on only if they're present in the spec.
+  config.filter_run_when_matching :focus
 end
 ```
 
-For more details, see the [generated documentation](https://arctic-fox.gitlab.io/spectator/Spectator/ConfigBuilder.html).
+For more details, see the [generated documentation](https://arctic-fox.gitlab.io/spectator/Spectator/Config/Builder.html).
