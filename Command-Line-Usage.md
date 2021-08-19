@@ -16,6 +16,7 @@ Output from `-h`:
     --json                           Generate JSON output
     --tap                            Generate TAP output (Test Anything Protocol)
     --junit_output OUTPUT_DIR        Generate JUnit XML output
+    --html_output OUTPUT_DIR         Generate HTML output
     --no-color                       Disable colored output
 ```
 
@@ -70,12 +71,16 @@ This is different than skipping tests.
 Tests that are filtered out do not appear as pending.
 
 There are multiple ways to filter tests.
-The simplest is to just pass the files you want to test to `crystal sepc`.
+The simplest is to just pass the files you want to test to `crystal spec`.
 For instance:
 
 ```text
 crystal spec spec/core/*_spec.cr
 ```
+
+[Tags](Tags) are the next easiest way to filter tests.
+Use the `--tag TAG[:VALUE]` option to specify which tags to include.
+Place a `~` before the tag to exclude it, i.e. `--tag ~slow`.
 
 Additionally, you can specify options to filter the tests in included files.
 
