@@ -35,7 +35,7 @@ def lots_of_integers
   -100..100
 end
 
-sample lots_of_integers, 5 do |integer|
+sample lots_of_integers, count: 5 do |integer|
   it "accepts the value" do
     values.add(integer)
     expect(values).to end_with(integer)
@@ -51,7 +51,7 @@ def lots_of_integers
   -100..100
 end
 
-sample lots_of_integers, 5 do
+sample lots_of_integers, count: 5 do
   it "accepts the value" do
     values.add(value)
     expect(values).to end_with(value)
@@ -67,7 +67,7 @@ def lots_of_integers
   -100..100
 end
 
-random_sample lots_of_integers, 5 do |integer|
+random_sample lots_of_integers, count: 5 do |integer|
   it "accepts the value" do
     values.add(integer)
     expect(values).to end_with(integer)
