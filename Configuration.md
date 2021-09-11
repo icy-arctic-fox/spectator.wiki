@@ -71,7 +71,7 @@ Spectator.configure do |config|
     example.call
   end
 
-  config.add_example_filter(filter) # Adds a test filter.
+  config.add_node_filter(filter)    # Adds a test filter.
 
   config.formatter = formatter      # Sets the primary output formatter.
   config.add_formatter(formatter)   # Adds a secondary output formatter.
