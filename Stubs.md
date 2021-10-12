@@ -26,6 +26,23 @@ If omitted, it is assumed to be nil.
 
 **Note:** If a stub has no implementation, and an attempt is made to call it, an error will be raised.
 
+
+When defining a stub for a mock, the signature has to match exactly the source method, as it's written.
+If there's a type annotation on a parameter, then the stub has to have it as well.
+Same with a return argument.
+This is necessary because Crystal sees a method with a type annotation as different from one without.
+Spectator takes the stub literally and attempts to overwrite the existing method.
+If the signature doesn't match, Crystal considers it a different method.
+
+```crystal
+# All of these methods are different, despite having the same name and one argument.
+# This is why the stub must match the exact signature of the original method.
+
+def send(msg); end
+def send(msg : Message); end
+def send(msg : String); end
+```
+
 ### Default Implementation
 
 Stubs can have a default implementation.
