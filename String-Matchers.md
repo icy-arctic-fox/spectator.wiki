@@ -54,10 +54,10 @@ contain_elements([CHARACTER_1, CHARACTER_2, ..., CHARACTER_N])
 Strings can be checked for sub-strings and characters.
 
 ```crystal
-expect("foobar").to contain(["foo", "bar"]) # true
-expect("foobar").to contain(["bar", "baz"]) # false
-expect("foobar").to contain(['f', 'o'])     # true
-expect("foobar").to contain(['y', 'z'])     # false
+expect("foobar").to contain_elements(["foo", "bar"]) # true
+expect("foobar").to contain_elements(["bar", "baz"]) # false
+expect("foobar").to contain_elements(['f', 'o'])     # true
+expect("foobar").to contain_elements(['y', 'z'])     # false
 ```
 
 ## have
