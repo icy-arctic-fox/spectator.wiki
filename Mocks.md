@@ -195,6 +195,42 @@ end
 
 Mocks can also be instantiated and used within hooks and memoize (e.g. `let`) blocks.
 
+### Instance Variables and Initializers
+
+Some types rely on `initialize` to populate instance variables.
+For instance:
+
+```crystal
+class MyClass
+  def initialize(@value : Int32)
+  end
+end
+```
+
+`@value` is an integer that can't be nil and must be assigned during initialization.
+For more complex types, this can become a problem.
+The `mock` (`new_mock`) method cannot create mocks like this.
+It relies on a parameterless `initialize` method.
+To address this, define an `initialize` method in the `mock` body when defining the mock.
+It should set the instance variables to a default ([null object](https://en.wikipedia.org/wiki/Null_object_pattern)) or harmless value.
+
+```crystal
+class MyClass
+  def initialize(@value : Int32)
+  end
+end
+
+mock MyClass do
+  def initialize(@value : Int32 = 0) # Note the lack of `stub` here.
+  end
+end
+
+it "can create a mock" do
+  mock = mock(MyClass)
+  expect(mock).to_not be_nil
+end
+```
+
 Defining Behavior
 -----------------
 
