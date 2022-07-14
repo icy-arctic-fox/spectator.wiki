@@ -1,57 +1,368 @@
-Mocks replace existing functionality of a type.
-They should be used only when a [double](Doubles) cannot be used.
-Somes places where mocks must be used are:
+Mocks are types that can replace their real counterpart.
+They can be used when there's a type restriction.
+All methods of a mocked type can be replaced, redefined, and changed.
+Mocks can be used on classes (abstract and concrete) and abstract structs.
+Concrete structs cannot be mocked (see [Injecting Mocks](#injecting-mocks) for an alternative).
+Modules cannot be mocked at this time, but the ability may be added in the future.
 
-- Type restrictions on method arguments.
-- Class variables.
+**Note:** This documentation describes the syntax introduced in Spectator v0.11
 
-A mocked type must be defined before the type's behavior can be changed.
-Additionally, all methods that will be changed (or "intercepted") must be stubbed.
-To do this, define a `mock` block containing all of the methods that are used.
+Defining a Mock
+---------------
+
+Mocks must be defined outside of a test before they can be instantiated.
+This can be done by using the `mock` keyword.
+It takes at least one argument - the type to be mocked.
 
 ```crystal
-mock MyType do
-  stub my_method
+class MyClass
+  def something
+    # ...
+  end
+end
+
+describe "#something" do
+  # Define a mock for MyClass.
+  mock MyClass
+
+  it "does something" do
+    # Use mock here.
+  end
 end
 ```
 
-The return type can be omitted from the stub, since it can be inferred from the original.
-For more details on how to use stubs, see [Stubs](Stubs).
-
-The inside a test, create an instance of the type like normal.
-Stubbed methods can have their functionality changed within the test.
-
-A complete example:
+To make it clearer, `def_mock` can be used instead of `mock` to define a mock.
 
 ```crystal
-class Phonebook
-  def find(name)
-    # Some expensive lookup call.
-    "+18005554321"
+def_mock MyClass
+```
+
+### Method Inheritance
+
+The mock will inherit every method from the original type (and its ancestors).
+The methods will have additional logic to handle stubbing.
+Unlike [doubles](Doubles), mocks will not handle any and all method calls.
+Mocks will only handle method calls for methods defined in the original type.
+Attempts to call a method that doesn't exist will produce a compile-time error.
+
+```crystal
+class MyClass
+  def something
   end
 end
 
-class Resolver
-  def initialize(@phonebook : Phonebook)
+mock MyClass
+
+it "does something"
+  mock = mock(MyClass)
+  mock.something("test") # Compiler error, #something doesn't take an argument.
+  mock.undefined         # Compiler error, #undefined doesn't exist in MyClass.
+end
+```
+
+### Abstract Types
+
+Mocking an abstract type will produce a concrete type.
+Attempting to call an abstract method that hasn't been stubbed in the mock will raise an error.
+
+```crystal
+abstract class MyClass
+  abstract def something : String
+end
+
+mock MyClass
+
+it "does something" do
+  mock = mock(MyClass)
+  # allow(mock).to receive(:something).and_return("test") # Uncomment this line to fix.
+  mock.something # Compiles, but raises an error.
+end
+```
+
+A limitation of abstract methods is that the return type must be specified.
+It either needs to be defined as a type restriction in the original abstract type, or in the mock.
+
+### Default Stubs
+
+After the type's name in the `mock` call, default stubs can be provided with key-value pairs (keyword arguments).
+
+```crystal
+mock MyClass, answer: 42, foo: "bar"
+```
+
+This is a quick way to define default stubs.
+The key is the method name and the value is the return value.
+Stubs defined in this way will respond to any call with the same method name (overloaded method).
+For instance, calling `answer`, `answer("test")` and `answer(key: "value")` will return 42.
+Even passing a block to `answer` will return 42 (though the block won't be yielded to).
+
+Stubs defined with key-value pairs (keyword arguments) are generally static.
+To define more complex and stricter default stubs, provide a block.
+
+The syntax for defining a default stub is to define a method like normal (with `def`) and prefix it with `stub`.
+For example:
+
+```crystal
+stub def some_method(arg)
+  # ...
+end
+```
+
+Here's a sample of some default stubs:
+
+```crystal
+mock MyClass do
+  stub def current_time
+    Time.utc
   end
 
-  def find(name)
-    @phonebook.find(name)
+  stub def exact_args(arg1, *, kwarg)
+    "#{kwarg}: #{arg1}"
+  end
+
+  stub def do_twice
+    yield
+    yield
+  end
+end
+```
+
+The key-value pairs (keyword arguments) and block-based stubs can be combined, even with the same method name.
+
+```crystal
+mock MyClass, answer: 42 do
+  stub def answer(arg1, arg2)
+    arg1 + arg2
+  end
+
+  stub non_answer
+    0
+  end
+end
+```
+
+In the example above, calling `answer(1, 2)` will return 3, but with any other arguments, it will return 42.
+Stubs defined in the block take precedence.
+
+Please read the [documentation regarding stubs](Stubs) for more information.
+
+Instantiating a Mock
+--------------------
+
+To use the mock in a test, use `mock` with the type name used in the definition.
+
+```crystal
+it "does something" do
+  mock = mock(MyClass)
+end
+```
+
+Like `def_mock`, `new_mock` can be used instead.
+
+```crystal
+it "does something" do
+  mock = new_mock(MyClass)
+end
+```
+
+Default stubs can be defined with key-value pairs (keyword arguments) when instantiating a mock.
+This is similar to the default stubs when a mock is defined, but with some minor differences:
+
+- The block syntax cannot be used.
+- Stubs defined during initialization override any previously defined stubs.
+- Memoized values (`let` and `subject`) can be used.
+
+```crystal
+abstract class MyClass
+  abstract def answer : Int32
+  abstract def answer(arg1, arg2) : Int32
+end
+
+mock MyClass, answer: 5 do
+  def answer(arg1, arg2)
+    arg1 + arg2
   end
 end
 
-Spectator.describe Resolver do
-  mock Phonebook do
-    stub find(name)
+let(answer) { 42 }
+
+it "does something" do
+  mock = mock(MyClass, answer: answer)
+  expect(mock.answer).to eq(42)
+  expect(mock.answer(1, 2)).to eq(3)
+end
+```
+
+Mocks can also be instantiated and used within hooks and memoize (e.g. `let`) blocks.
+
+Defining Behavior
+-----------------
+
+In addition to the methods already described, mocks can have stubs defined after they're instantiated.
+One way this can be done is with the `allow` keyword.
+
+```crystal
+it "does something" do
+  mock = mock(MyClass)
+  allow(mock).to receive(:answer).and_return(42)
+  expect(mock.answer).to eq(42)
+end
+```
+
+More information can be found in the [stub documentation](Stubs).
+
+Expecting Behavior
+------------------
+
+A usage of mocks may be to ensure the test system calls some methods on an object.
+Take for instance this class:
+
+```crystal
+class Emitter
+  def initialize(@value : Int32)
   end
 
-  describe "#find" do
-    it "can find number" do
-      pb = Phonebook.new
-      allow(pb).to receive(find).and_return("+18005551234")
-      resolver = Resolver.new(pb)
-      expect(resolver.find("Bob")).to eq("+18005551234")
+  def emit(target : Target)
+    target.call(@value)
+  end
+end
+```
+
+A mock can be used to ensure `emit` invokes `call` on `target`.
+Here's the initial code for the spec:
+
+```crystal
+describe Emitter do
+  subject { Emitter.new(42) }
+
+  describe "#emit" do
+    it "invokes #call on the target" do
+      # ...
     end
   end
 end
 ```
+
+First, define the mock.
+
+```crystal
+mock Target, call: nil
+```
+
+Then instantiate it.
+
+```crystal
+it "invokes #call on the target" do
+  target = mock(Target)
+end
+```
+
+and finally, call `emit` and verify that `target` received `call`.
+This is done with the [`have_received` matcher](Stub-Expectations#have_received).
+
+```crystal
+it "invokes #call on the target" do
+  target = mock(Target)
+  subject.emit(target)
+  expect(target).to have_received(:call)
+end
+```
+
+In the snippet above, it is only being verified that `call` was received.
+This doesn't specify how many times or the arguments it was called with.
+Arguments can be checked by specifying the `with` modifier.
+
+```crystal
+it "invokes #call on the target" do
+  target = mock(Target)
+  subject.emit(target)
+  expect(target).to have_received(:call).with(42)
+end
+```
+
+Please see the [`have_received` matcher documentation](Stub-Expectations#have_received) for more information.
+
+### Expect-Receive Syntax
+
+There's a short-hand syntax that can merge `allow` and `expect` together.
+For instance, with the following code:
+
+```crystal
+it "does something" do
+  mock = mock(MyClass)
+  allow(mock).to receive(:answer).and_return(42) # Merge this line...
+  mock.answer
+  expect(mock).to have_received(:answer) # and this line.
+end
+```
+
+This can be reduced to:
+
+```crystal
+it "does something" do
+  mock = mock(MyClass)
+  expect(mock).to receive(:answer).and_return(42)
+  mock.answer
+end
+```
+
+This "expect-receive" syntax will define a stub on the mock and expect it to be called eventually.
+
+Class Mocks
+-----------
+
+Sometimes it's necessary to access the class methods of a mock.
+For instance, when testing a method that relies on the class methods.
+
+```crystal
+def call_class_method(klass : MyClass.class)
+  klass.something
+end
+```
+
+An instance of a mock cannot be passed to this method.
+But a class mock can.
+To retrieve a class mock, use `class_mock` instead of `mock` (or `new_mock`) when instantiating the mock.
+
+```crystal
+klass = class_mock(MyClass)
+```
+
+`class_mock` returns the type of the referenced mock.
+The following is true: `class_mock(MyClass) == new_mock(MyClass).class`
+
+Class stubs can have stubs defined on them, just like normal mocks.
+
+```crystal
+class MyClass
+  def self.something
+    0
+  end
+end
+
+mock MyClass do
+  # Define class methods with `self.` prefix.
+  stub def self.something
+    42
+  end
+end
+
+it "does something" do
+  # Default stubs can be defined with key-value pairs (keyword arguments).
+  mock = class_mock(MyClass, something: 3)
+  expect(mock.something).to eq(3)
+
+  # Stubs can be changed with `allow`.
+  allow(mock).to receive(:something).and_return(5)
+  expect(mock.something).to eq(5)
+
+  # Even the expect-receive syntax works.
+  expect(mock).to receive(:something).and_return(7)
+  mock.something
+end
+```
+
+Injecting Mocks
+---------------
+
+TODO
