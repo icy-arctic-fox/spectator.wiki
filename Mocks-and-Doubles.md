@@ -19,9 +19,8 @@ For detailed information, please see the following docs:
 - [Mocks](Mocks)
 - [Stubs](Stubs)
 - [Expectations](Stub-Expectations)
-- [Anonymous Doubles](Anonymous-Doubles)
-- [Verifying Doubles](Verifying-Doubles)
 - [Null objects](Null-Objects)
+- [Anonymous Doubles](Anonymous-Doubles)
 
 Overview
 --------
