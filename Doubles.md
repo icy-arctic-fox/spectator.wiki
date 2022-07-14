@@ -95,6 +95,7 @@ end
 ```
 
 In the example above, calling `answer(1, 2)` will return 3, but with any other arguments, it will return 42.
+Stubs defined in the block take precedence.
 
 Please read the [documentation regarding stubs](Stubs) for more information.
 
@@ -136,7 +137,7 @@ end
 it "does something" do
   dbl = double(:my_double, answer: answer)
   expect(dbl.answer).to eq(42)
-  expect(dbl.answer(1, 2)).to eq(42)
+  expect(dbl.answer(1, 2)).to eq(3)
 end
 ```
 
