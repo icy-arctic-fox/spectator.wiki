@@ -53,7 +53,7 @@ end
 
 mock MyClass
 
-it "does something"
+it "does something" do
   mock = mock(MyClass)
   mock.something("test") # Compiler error, #something doesn't take an argument.
   mock.undefined         # Compiler error, #undefined doesn't exist in MyClass.
@@ -179,7 +179,7 @@ abstract class MyClass
 end
 
 mock MyClass, answer: 5 do
-  def answer(arg1, arg2)
+  def answer(arg1, arg2) : Int32
     arg1 + arg2
   end
 end
@@ -215,9 +215,13 @@ Expecting Behavior
 ------------------
 
 A usage of mocks may be to ensure the test system calls some methods on an object.
-Take for instance this class:
+Take for instance:
 
 ```crystal
+abstract class Target
+  abstract def call(value) : Nil
+end
+
 class Emitter
   def initialize(@value : Int32)
   end
