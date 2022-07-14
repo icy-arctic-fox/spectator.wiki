@@ -1,19 +1,23 @@
-Anonymous doubles provide a quick way to create a double.
+Anonymous doubles (sometimes called lazy doubles) provide a quick way to create a double.
 They don't need a definition block outside of a test.
-However, all methods that are expected to be called must be specified in the `double()` call.
-Additionally, the name of the double is a string literal.
+However, all methods that are expected to be called must be specified as key-value pairs (keyword arguments).
+To create one, call `double` (or `new_double`) without a name.
 
 ```crystal
-anon = double("Anon", foo: 42)
-expect(anon.foo).to eq(42)
+it "does something" do
+  dbl = double(foo: 42)
+  expect(dbl.foo).to eq(42)
+end
 ```
 
-Stubs can be used, as long as the types match.
+Stubs can be redefined with `allow` as long as the return types match.
 
 ```crystal
-anon = double("Anon", foo: 42)
-allow(anon).to receive(:foo).and_return(123)
-expect(anon.foo).to eq(123)
+it "does something" do
+  dbl = double(foo: 42)
+  allow(dbl).to receive(:foo).and_return(123)
+  expect(dbl.foo).to eq(123)
+end
 ```
 
 **Note:** Anonymous doubles should not be used when the return type is statically checked at compile time.
