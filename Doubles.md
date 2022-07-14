@@ -34,6 +34,7 @@ The name of a double can be a symbol, string, or type name.
 Keep in mind though, the name has no effect on the functionality.
 The name is used to reference the double and to identify it in error output.
 Using a type name for a double _will not_ bind the double to that type in any way.
+If functionality like this is needed, see if a [mock](Mocks) might be better.
 
 After the double's name, default stubs can be provided with key-value pairs (keyword arguments).
 
