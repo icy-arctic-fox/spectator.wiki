@@ -253,6 +253,57 @@ end
 
 This "expect-receive" syntax will define a stub on the double and expect it to be called eventually.
 
+Class Doubles
+-------------
+
+Sometimes it's necessary to access the class methods of a double.
+For instance, when testing a method that relies on the class methods.
+
+```crystal
+def call_class_method(klass : T.class) forall T
+  klass.something
+end
+```
+
+An instance of a double cannot be passed to this method.
+But a class double can.
+To retrieve a class double, use `class_double` instead of `double` (or `new_double`) when instantiating the double.
+
+```crystal
+klass = class_double(:my_double)
+```
+
+`class_double` returns the type of the referenced double.
+The following is true: `class_double(:my_double) == new_double(:my_double).class`
+
+Class stubs can have stubs defined on them, just like normal doubles.
+However, the class methods _must_ be defined in the definition block before they can be used.
+Instead of raising an `UnexpectedMessage` error,
+a compile-time error will occur when attempting to call a class double method that doesn't exist.
+
+```crystal
+double :my_double do
+  # Define class methods with `self.` prefix.
+  stub def self.something
+    42
+  end
+end
+
+it "does something" do
+  # Default stubs can be defined with key-value pairs (keyword arguments).
+  dbl = class_double(:my_double, something: 3)
+  expect(dbl.something).to eq(3)
+
+  # Stubs can be changed with `allow`.
+  allow(dbl).to receive(:something).and_return(5)
+  expect(dbl.something).to eq(5)
+
+  # Even the expect-receive syntax works.
+  expect(dbl).to receive(:something).and_return(7)
+  dbl.something
+end
+```
+
 There are some variants of doubles that have different behavior.
 [Anonymous Doubles](Anonymous-Doubles) can be used for quick stand-ins and don't require a full definition.
 [Null Objects](Null-Objects) returns itself for undefined methods.
