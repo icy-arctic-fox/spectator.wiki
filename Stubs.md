@@ -53,6 +53,7 @@ allow(dbl).to receive(:something)
 This is the minimum needed to define and apply a stub.
 With this code, a nil stub is defined.
 When `dbl.something` is called, the stub will be invoked, simply returning nil.
+The following methods cannot be stubbed: `initialize`, `finalize`, `class`, and `allocate`.
 
 **Note:** Stubs apply to all methods with the same name (overloads).
 To distinguish them, use the [`with` modifier](#with).
