@@ -1,350 +1,232 @@
 Stubs define how a method should act during a test.
 Typically, stubs are simple one-liners that return a value or perform a simple action.
-However, that doesn't mean that can't be more advanced.
+However, that doesn't mean they can't be more advanced.
+Stubs can have argument constraints and behave differently depending on arguments passed.
 
-Declaring a Stub
-----------------
+**Note:** This documentation describes the syntax introduced in Spectator v0.11.
 
-Stubs must be declared in the `double` and `mock` blocks before they can be used.
-For instance:
+Types of Stubs
+--------------
+
+There are a variety of stubs that perform different actions when they are invoked.
+The available types are listed below.
+
+- Nil stub - Does nothing and returns nil.
+- Value stub - Returns a static value.
+- Multi-value stub - Returns one of a set of values.
+- Exception stub - Raises an exception.
+- Proc stub - Calls a proc and returns its value as the method's return value.
+
+More types of stubs may be added in the future.
+
+Defining Stubs
+--------------
+
+There are multiple ways to define stubs.
+Use whichever is easiest and makes the most sense for your use case.
+
+### `allow`
+
+The `allow` method takes a stubbable object (mock or double) as an argument.
+It is the basis for a [fluent interface method chain](https://en.wikipedia.org/wiki/Fluent_interface).
+`allow` should be followed by `to` and then a description of what the stub will do.
 
 ```crystal
-double :my_double do
-  stub answer : Int32
+allow(dbl).to ...
+```
+
+This is similar to the `expect` syntax:
+
+```crystal
+expect(dbl).to ...
+```
+
+What follows `to` is a method chain that defines/builds the stub.
+Spectator provides the `receive` method to start this process, but other methods could be defined.
+
+`receive` takes one argument - the name of the method the stub applies to as a symbol.
+
+```crystal
+allow(dbl).to receive(:something)
+```
+
+This is the minimum needed to define and apply a stub.
+With this code, a nil stub is defined.
+When `dbl.something` is called, the stub will be invoked, simply returning nil.
+
+`receive` accepts a block, which it will call to evaluate the value returned by the method being stubbed.
+This creates a proc stub.
+
+```crystal
+allow(dbl).to receive(:current_time) { Time.utc }
+```
+
+**Protip:** If you find yourself reusing the same stub, define a [helper method](Helper-Methods) for it.
+
+```crystal
+def receive_time_in_utc
+  receive(:time_in).with(:utc).and_return { Time.utc }
+end
+
+it "returns the time in UTC" do
+  allow(dbl).to receive_time_in_utc
+  expect(dbl.time_in(:utc).zone.name).to eq("UTC")
 end
 ```
 
-Stubs are declared similar to an abstract method.
-The declaration takes the form:
+### Modifiers
+
+The fluent interface is used to build stubs.
+After using `receive`, modifiers can be applied to change the behavior of the stub.
+Here's a list of the modifiers Spectator provides:
+
+#### `and_return`
+
+Sets the value that the stub will return when the method is called.
+The typical usage of this stub is to provide a single argument.
+That argument is the value that will be returned.
 
 ```crystal
-stub method_name(arguments) : ReturnType
+allow(dbl).to receive(:something).and_return(42)
+expect(dbl.something).to eq(42)
 ```
 
-The return type must be specified.
-If omitted, it is assumed to be nil.
-
-**Note:** If a stub has no implementation, and an attempt is made to call it, an error will be raised.
-
-
-When defining a stub for a mock, the signature has to match exactly the source method, as it's written.
-If there's a type annotation on a parameter, then the stub has to have it as well.
-Same with a return argument.
-This is necessary because Crystal sees a method with a type annotation as different from one without.
-Spectator takes the stub literally and attempts to overwrite the existing method.
-If the signature doesn't match, Crystal considers it a different method.
+`and_return` accepts multiple arguments.
+In this case, the arguments are used as a list of values to iterate through for successive calls to the method.
+When the list is exhausted, the last argument is repeatedly returned.
 
 ```crystal
-# All of these methods are different, despite having the same name and one argument.
-# This is why the stub must match the exact signature of the original method.
-
-def send(msg); end
-def send(msg : Message); end
-def send(msg : String); end
+allow(dbl).to receive(:something).and_return(1, 2, 3)
+expect(dbl.something).to eq(1)
+expect(dbl.something).to eq(2)
+expect(dbl.something).to eq(3)
+expect(dbl.something).to eq(3)
 ```
 
-### Default Implementation
+#### `and_raise`
 
-Stubs can have a default implementation.
-The default implementation is called when no other implementations have been given for the stub.
-This can reduce the amount of code written.
-To define a default implementation, provide a method body to the stub declaration.
-The return type can be omitted in this case.
+Raises the specified exception.
+This modifier has multiple overloads providing flexibility for defining the exception to raise.
+With no arguments, an `Exception` with no message is raised.
+Here are the usages:
 
 ```crystal
-stub answer { 42 }
+allow(dbl).to receive(:something).and_raise                                # Raise `Exception` with no message.
+allow(dbl).to receive(:something).and_raise(IO::Error)                     # Raise `IO::Error` with no message.
+allow(dbl).to receive(:something).and_raise(KeyError, "Missing key: :foo") # Raise `KeyError` with the specified message.
+expection = ArgumentError.new("Malformed")
+allow(dbl).to receive(:something).and_raise(exception)                     # Raise `exception`.
 ```
 
-For multiple lines, use the `do ... end` syntax.
+#### `with`
+
+Specifies a constraint on the arguments.
+Stubs with a constraint will only be used if the arguments passed to the method match the constraint.
+Multiple stubs for the same method can be defined by using different argument constraints.
+Stubs without constraints should be defined first so that they're used as a fallback.
 
 ```crystal
-stub answer do
-  # Some complicated computation
-  42
-end
+allow(dbl).to receive(:something).and_return(false)
+allow(dbl).to receive(:something).with(42).and_return(true)
+expect(dbl.something(42)).to be_true
+expect(dbl.something(5)).to be_false
 ```
 
-Default implementations can reference the [subject, values defined with `let` and `let!`](Subject), and [helper methods](Helper Methods).
-
-Implementing a Stub
--------------------
-
-After a stub has been declared, it can be implemented in a test (or a [hook](Hooks)).
-This syntax follows [RSpec's](https://relishapp.com/rspec/rspec-mocks/v/3-8/docs/configuring-responses).
-
-The `allow()` method is used to specify which double/mock to operate on.
-Then the stub can be implemented by "allowing" the double/mock to receive the method call.
-This is done with the `receive()` method.
-Lastly, an action should be defined - what the stub will do.
-There are various methods that define a stub's behavior.
-They are covered belowed.
-Finally an example:
+Multiple arguments and keyword arguments can be specified.
+Those arguments will use [case matching](https://crystal-lang.org/reference/1.5/syntax_and_semantics/case.html).
 
 ```crystal
-dbl = double(:my_double)
-allow(dbl).to receive(:answer).and_return(42)
+allow(dbl).to receive(:something).with(Int, key: /foo/).and_return(true)
+expect(dbl.something(42, key: "foobar").to be_true
 ```
 
-In the above example, a double `dbl` is created based on a previously defined double `:my_double`.
-Then an implementation for the `:answer` stub is defined to return 42.
-The `allow()` method only implements the stub on the instance `dbl`.
-Now if anything calls `answer()` on `dbl`, 42 will be returned.
-The stub's implementation will be active just for the test it is defined for.
-If you don't want to reimplement the stub for multiple tests, consider using a default implementation.
+`with` accepts a block, similar to to `receive`.
+This creates a proc stub with an argument constraint.
 
 ```crystal
-it "does something" do
-  dbl = double(:my_double)
-  allow(dbl).to receive(:answer).and_return(42)
-  expect(dbl.answer).to eq(42)
-end
+allow(dbl).to receive(:time_in).with(:utc) { Time.utc }
 ```
 
-Omitting the implementation method (e.g. `and_return`) will default to returning nil.
+The `with` modifier can be used before or after `and_x` modifiers.
+
+### Expect-Receive Syntax
+
+It's fairly common to define a stub and check that it was called.
+For instance, ensuring a method calls into another type a specific way.
 
 ```crystal
-it "does something" do
-  dbl = double(:my_double)
-  allow(dbl).to receive(:do_something)
-  expect(dbl.do_something).to be_nil
-end
-```
-
-### `and_return`
-
-The `and_return()` method implements the stub by having it return a value.
-The type of value returned must match the return type in the stub's declaration.
-
-```crystal
-double :my_double do
-  stub to_s : String
-end
-
-it "stringifies" do
-  dbl = double(:my_double)
-  allow(dbl).to receive(:to_s).and_return("foobar")
-  expect(dbl.to_s).to eq("foobar")
-end
-```
-
-Multiple arguments can be provided to `and_return()`.
-In this case, consecutive calls to the stub will return the next argument.
-When called more times than there are arguments, the last argument will be repeated.
-
-```crystal
-it "returns gibberish" do
-  dbl = double(:my_double)
-  allow(dbl).to receive(:to_s).and_return("foo", "bar", "baz")
-  expect(dbl.to_s).to eq("foo")
-  expect(dbl.to_s).to eq("bar")
-  expect(dbl.to_s).to eq("baz")
-  expect(dbl.to_s).to eq("baz")
-end
-```
-
-Lastly, providing no arguments will have the stub return nil.
-
-```crystal
-it "returns nil" do
-  dbl = double(:my_double)
-  allow(dbl).to receive(:do_something).and_return
-  expect(dbl.do_something).to be_nil
-end
-```
-
-### `and_raise`
-
-The `and_raise()` method implements the stub by having it raise an error.
-There are three variants of this method.
-
-```crystal
-and_raise(exception)
-and_raise(message)
-and_raise(exception_type, *args)
-```
-
-**Note:** The return type for these stubs can be anything.
-
-The first, `and_raise(exception)` takes an already initialized exception and raises it.
-
-```crystal
-it "raises an error" do
-  dbl = double(:my_double)
-  allow(dbl).to receive(:oops).and_raise(DivisionByZeroError.new)
-  expect { dbl.oops }.to raise_error(DivisionByZeroError)
-end
-```
-
-The second variant, `and_raise(message)` takes a string and raises an `Exception` with the message set to the string.
-
-```crystal
-it "raises an error" do
-  dbl = double(:my_double)
-  allow(dbl).to receive(:oops).and_raise("Something broke")
-  expect { dbl.oops }.to raise_error(/Something broke/)
-end
-```
-
-And the last variant, `and_raise(exception_type, *args)` creates the given type with optional arguments and raises it.
-
-```crystal
-it "raises an error" do
-  dbl = double(:my_double)
-  allow(dbl).to receive(:oops).and_raise(ArgumentError, "Size must be > 0")
-  expect { dbl.oops }.to raise_error(ArgumentError, /Size/)
-end
-```
-
-### `and_call_original`
-
-The `and_call_original()` method tells a stub to call the original implementation of the method.
-This is typically used with [mocks](Mocks) and specific combinations of arguments.
-
-```crystal
-class MyType
-  def foo
-    "foo"
+class Driver
+  def doit(thing)
+    thing.call
   end
 end
 
-mock MyType do
-  stub foo
-end
+describe Driver do
+  describe "#doit" do
+    double :thing, call: 5
 
-it "calls the original" do
-  instance = MyType.new
-  allow(instance).to receive(:foo).and_call_original
-  expect(instance.foo).to eq("foo")
+    it "calls thing.call" do
+      thing = double(:thing)
+      allow(thing).to receive(:call).and_return(42)
+      subject.doit(thing)
+      expect(thing).to have_received(:call)
+    end
+  end
 end
 ```
 
-### Short-hand for Multiple Stubs
-
-The `receive_messages()` method can be used to quickly define multiple stubs and their return values.
-For instance:
+In this case, the `allow` and `expect` statements can be merged into an "expect-receive" statement.
 
 ```crystal
-double :my_double do
-  stub method_a : Symbol
-  stub method_b : Int32
-  stub method_c : String
+it "calls thing.call" do
+  thing = double(:thing)
+  expect(thing).to receive(:call).and_return(42)
+  subject.doit(thing)
+end
+```
+
+Using this syntax will check that the stub was called some time before the end of the example.
+It is effectively the same as using [`to_eventually`](Deferred-Expectations):
+
+```crystal
+it "calls thing.call" do
+  thing = double(:thing)
+  allow(thing).to receive(:call).and_return(42)
+  expect(thing).to_eventually have_received(:call)
+  subject.doit(thing)
+end
+```
+
+The expect-receive syntax supports all modifiers (`and_return`, `with`, etc.).
+
+```crystal
+expect(dbl).to receive(:something).with(42).and_return(true)
+```
+
+Default Stubs
+-------------
+
+Default stubs are stubs that are used when no other stub defined after it applies.
+These are defined in the `mock` and `double` methods and blocks.
+Default stubs can be used to redefine behavior without calling `allow` multiple times with the same stub.
+It also keeps the stub with the mock or double definition instead of a place like a `before_each` hook.
+
+```crystal
+double :my_double, foo: "foo" do # Default stub for #foo
+  # Default stub for #bar
+  stub def bar
+    "bar"
+  end
 end
 
 it "does something" do
   dbl = double(:my_double)
-  allow(dbl).to receive_messages(method_a: :foo, method_b: 42, method_c: "foobar")
-  expect(dbl.method_a).to eq(:foo)
-  expect(dbl.method_b).to eq(42)
-  expect(dbl.method_c).to eq("foobar")
-end
-```
-
-### Custom Implementation
-
-Sometimes a stub needs to do something a bit more advanced, or something that isn't supported natively by Spectator.
-This can be achieved by providing a block to the `receive()` method.
-The contents of the block will be executed when the stub is called.
-
-```crystal
-it "does something" do
-  dbl = double(:my_double)
-  allow(dbl).to receive(:foo) { "foo" }
   expect(dbl.foo).to eq("foo")
-end
-```
+  expect(dbl.bar).to eq("bar")
 
-Arguments
----------
-
-Stubs can accept arguments.
-They can even have type restrictions on arguments.
-Arguments can be used in the default implementation without block arguments.
-
-```crystal
-double :my_double do
-  stub add(a, b) { a + b }
-end
-```
-
-By default, when defining the implementation of a stub, arguments are ignored.
-For instance:
-
-```crystal
-it "adds two numbers" do
-  dbl = double(:my_double)
-  allow(dbl).to receive(:add).and_return(7)
-  expect(dbl.add(1, 2)).to eq(7)
-end
-```
-
-Notice how the arguments weren't used add all (otherwise the answer might have been 3).
-Sometimes, it is necessary for a stub to behave differently when given specific arguments.
-That is where the `with()` method comes in.
-It accepts any arguments that are expected to be received with the method call.
-This allows defining different behavior based on arguments.
-
-```crystal
-double :my_double do
-  stub do_something(arg) { arg } # Return the argument by default.
-end
-
-it "does basic matching" do
-  dbl = double(:my_double)
-  allow(dbl).to receive(:do_something).with(1).and_return(42)
-  allow(dbl).to receive(:do_something).with(2).and_return(22)
-  expect(dbl.do_something(1)).to eq(42)
-  expect(dbl.do_something(2)).to eq(22)
-end
-```
-
-This can be used in conjunction with the `and_call_original` to fallback to the default implementation for specific arguments.
-
-```crystal
-double :my_double do
-  stub do_something(arg) { arg } # Return the argument by default.
-end
-
-it "can call the original" do
-  dbl = double(:my_double)
-  allow(dbl).to receive(:do_something).with(1).and_return(42)
-  allow(dbl).to receive(:do_something).with(2).and_call_original
-  expect(dbl.do_something(1)).to eq(42)
-  expect(dbl.do_something(2)).to eq(2)
-end
-```
-
-Alternatively, a default can be given that doesn't match arguments, by omitting the `with()` method.
-
-```crystal
-double :my_double do
-  stub do_something(arg) { arg } # Return the argument by default.
-end
-
-it "falls back to the default" do
-  dbl = double(:my_double)
-  allow(dbl).to receive(:do_something).and_return(22)
-  allow(dbl).to receive(:do_something).with(1).and_return(42)
-  expect(dbl.do_something(1)).to eq(42)
-  expect(dbl.do_something(2)).to eq(22)
-  expect(dbl.do_something(3)).to eq(22)
-end
-```
-
-The arguments are checked using the case equality operator `===`.
-This allows for basic pattern matching with arguments.
-
-```crystal
-double :my_double do
-  stub do_something(arg) { arg } # Return the argument by default.
-end
-
-it "does advanced matching" do
-  dbl = double(:my_double)
-  allow(dbl).to receive(:do_something).with(Int32).and_return(42)
-  allow(dbl).to receive(:do_something).with(String).and_return("foobar")
-  allow(dbl).to receive(:do_something).with(/hi/).and_return("hello there")
-  expect(dbl.do_something(1)).to eq(42)
-  expect(dbl.do_something("foo")).to eq("foobar")
-  expect(dbl.do_something("hi there")).to eq("hello there")
+  # Overriding initial defaults.
+  dbl = double(:my_double, foo: "FOO", bar: "BAR")
+  expect(dbl.foo).to eq("FOO")
+  expect(dbl.bar).to eq("BAR")
 end
 ```
