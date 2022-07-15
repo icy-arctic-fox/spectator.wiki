@@ -64,3 +64,5 @@ dbl = double(:my_double)
 expect(dbl).to receive(:answer).and_return(42)
 dbl.answer
 ```
+
+See also [expect-receive syntax](Stubs#expect-receive-syntax)
