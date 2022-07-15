@@ -64,11 +64,14 @@ allow(dbl).to receive(:current_time) { Time.utc }
 **Protip:** If you find yourself reusing the same stub, define a [helper method](Helper-Methods) for it.
 
 ```crystal
+double :time_double, time_in: Time.utc(2016, 2, 15, 10, 20, 30)
+
 def receive_time_in_utc
-  receive(:time_in).with(:utc).and_return { Time.utc }
+  receive(:time_in).with(:utc).and_return(Time.utc)
 end
 
 it "returns the time in UTC" do
+  dbl = double(:time_double)
   allow(dbl).to receive_time_in_utc
   expect(dbl.time_in(:utc).zone.name).to eq("UTC")
 end
@@ -103,6 +106,8 @@ expect(dbl.something).to eq(3)
 expect(dbl.something).to eq(3)
 ```
 
+**Note:** The type of argument must match the return type in the mock/double definition otherwise a `TypeCastError` will occur.
+
 #### `and_raise`
 
 Raises the specified exception.
@@ -114,7 +119,7 @@ Here are the usages:
 allow(dbl).to receive(:something).and_raise                                # Raise `Exception` with no message.
 allow(dbl).to receive(:something).and_raise(IO::Error)                     # Raise `IO::Error` with no message.
 allow(dbl).to receive(:something).and_raise(KeyError, "Missing key: :foo") # Raise `KeyError` with the specified message.
-expection = ArgumentError.new("Malformed")
+exception = ArgumentError.new("Malformed")
 allow(dbl).to receive(:something).and_raise(exception)                     # Raise `exception`.
 ```
 
@@ -126,18 +131,18 @@ Multiple stubs for the same method can be defined by using different argument co
 Stubs without constraints should be defined first so that they're used as a fallback.
 
 ```crystal
-allow(dbl).to receive(:something).and_return(false)
-allow(dbl).to receive(:something).with(42).and_return(true)
-expect(dbl.something(42)).to be_true
-expect(dbl.something(5)).to be_false
+allow(dbl).to receive(:answer?).and_return(false)
+allow(dbl).to receive(:answer?).with(42).and_return(true)
+expect(dbl.answer?(42)).to be_true
+expect(dbl.answer?(5)).to be_false
 ```
 
 Multiple arguments and keyword arguments can be specified.
 Those arguments will use [case matching](https://crystal-lang.org/reference/1.5/syntax_and_semantics/case.html).
 
 ```crystal
-allow(dbl).to receive(:something).with(Int, key: /foo/).and_return(true)
-expect(dbl.something(42, key: "foobar").to be_true
+allow(dbl).to receive(:answer?).with(Int, key: /foo/).and_return(true)
+expect(dbl.answer?(42, key: "foobar")).to be_true
 ```
 
 `with` accepts a block, similar to to `receive`.
@@ -200,7 +205,7 @@ end
 The expect-receive syntax supports all modifiers (`and_return`, `with`, etc.).
 
 ```crystal
-expect(dbl).to receive(:something).with(42).and_return(true)
+expect(dbl).to receive(:answer?).with(42).and_return(true)
 ```
 
 Default Stubs
