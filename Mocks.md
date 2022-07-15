@@ -135,7 +135,7 @@ mock MyClass, answer: 42 do
     arg1 + arg2
   end
 
-  stub non_answer
+  stub def non_answer
     0
   end
 end
