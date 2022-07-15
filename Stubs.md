@@ -54,6 +54,9 @@ This is the minimum needed to define and apply a stub.
 With this code, a nil stub is defined.
 When `dbl.something` is called, the stub will be invoked, simply returning nil.
 
+**Note:** Stubs apply to all methods with the same name (overloads).
+To distinguish them, use the [`with` modifier](#with).
+
 `receive` accepts a block, which it will call to evaluate the value returned by the method being stubbed.
 This creates a proc stub.
 
