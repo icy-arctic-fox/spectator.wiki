@@ -25,7 +25,7 @@ The return type of all methods for an anonymous double is the union of all the t
 In the following code:
 
 ```crystal
-anon = double("Anon", foo: 42, bar: "foobar")
+anon = double(foo: 42, bar: "foobar")
 puts typeof(anon.foo)
 ```
 
