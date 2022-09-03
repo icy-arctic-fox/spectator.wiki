@@ -18,20 +18,20 @@ struct MultipleOfMatcher(ExpectedType) < Spectator::Matchers::ValueMatcher(Expec
   end
 
   # Checks whether the matcher is satisfied with the expression given to it.
-  private def match?(actual : Spectator::TestExpression(T)) : Bool forall T
+  private def match?(actual : Spectator::Expression(T)) : Bool forall T
     actual.value % expected.value == 0
   end
 
   # Message displayed when the matcher isn't satisfied.
   # The message should typically only contain the test expression labels.
-  private def failure_message(actual : Spectator::TestExpression(T)) : String forall T
+  private def failure_message(actual : Spectator::Expression(T)) : String forall T
     "#{actual.label} is not a multiple of #{expected.label}"
   end
 
   # Message displayed when the matcher isn't satisfied and is negated.
   # This is essentially what would satisfy the matcher if it wasn't negated.
   # The message should typically only contain the test expression labels.
-  private def failure_message_when_negated(actual : Spectator::TestExpression(T)) : String
+  private def failure_message_when_negated(actual : Spectator::Expression(T)) : String
     "#{actual.label} is a multiple of #{expected.label}"
   end
 end
@@ -39,8 +39,8 @@ end
 # The DSL portion of the matcher.
 # This captures the test expression and creates an instance of the matcher.
 macro be_a_multiple_of(expected)
-  %test_value = ::Spectator::TestValue.new({{expected}}, {{expected.stringify}})
-  MultipleOfMatcher.new(%test_value)
+  %value = ::Spectator::Value.new({{expected}}, {{expected.stringify}})
+  MultipleOfMatcher.new(%value)
 end
 ```
 
@@ -84,7 +84,7 @@ Test values in Spectator are more than just a value.
 They include a label as well.
 The label is the literal string used in the test code.
 For more information on labels, see [Expression Labels](Expression-Labels).
-Whenever the variables `expected` and `actual` are used, they're actually [`TestExpression`s](https://arctic-fox.gitlab.io/spectator/Spectator/TestExpression.html).
+Whenever the variables `expected` and `actual` are used, they're actually [`Expression`s](https://arctic-fox.gitlab.io/spectator/Spectator/Expression.html).
 These types have two properties: `#value` and `#label`.
 `#value` is obviously the raw value, and `#label` is the literal string from the spec.
 
@@ -125,13 +125,13 @@ struct MultipleOfMatcher < Spectator::Matchers::ValueMatcher(ExpectedType)
   end
 
   # This method defines what satisfies the matcher.
-  private def match?(actual : Spectator::TestExpression(T)) : Bool forall T
+  private def match?(actual : Spectator::Expression(T)) : Bool forall T
     actual.value % expected.value == 0
   end
 
   # This method generates a string explaining
   # why the actual value didn't satisfy the matcher.
-  private def failure_message(actual : Spectator::TestExpression(T)) : String forall T
+  private def failure_message(actual : Spectator::Expression(T)) : String forall T
     # You will almost always want to use the labels instead of the values here.
     "#{actual.label} is not a multiple of #{expected.label}"
   end
@@ -161,7 +161,7 @@ In other words, what makes the matcher succeed.
 struct MultipleOfMatcher < Spectator::Matchers::ValueMatcher(ExpectedType)
   # ...
 
-  private def failure_message_when_negated(actual : Spectator::TestExpression(T)) : String forall T
+  private def failure_message_when_negated(actual : Spectator::Expression(T)) : String forall T
     "#{actual.label} is a multiple of #{expected.label}"
   end
 end
@@ -177,7 +177,7 @@ It should return true when the matcher isn't satisfied.
 struct MultipleOfMatcher < Spectator::Matchers::ValueMatcher(ExpectedType)
   # ...
 
-  private def does_not_match?(actual : Spectator::TestExpression(T)) : Bool forall T
+  private def does_not_match?(actual : Spectator::Expression(T)) : Bool forall T
     # Condition that does not satisfy the matcher.
     actual.value % expected.value != 0
     # By default, this is defined as:
@@ -201,11 +201,11 @@ struct OddMatcher < Spectator::Matchers::StandardMatcher
     "is odd"
   end
 
-  private def match?(actual : Spectator::TestExpression(T)) : Bool forall T
+  private def match?(actual : Spectator::Expression(T)) : Bool forall T
     actual.value % 2 == 1
   end
 
-  private def failure_message(actual : Spectator::TestExpression(T)) : String forall T
+  private def failure_message(actual : Spectator::Expression(T)) : String forall T
     "#{actual.label} is not odd"
   end
 end
@@ -217,11 +217,11 @@ And of course, the other methods work as well:
 struct OddMatcher < Spectator::Matchers::StandardMatcher
   # ...
 
-  private def failure_message_when_negated(actual : Spectator::TestExpression(T)) : String forall T
+  private def failure_message_when_negated(actual : Spectator::Expression(T)) : String forall T
     "#{actual.label} is odd"
   end
 
-  private def does_not_match?(actual : Spectator::TestExpression(T)) : Bool forall T
+  private def does_not_match?(actual : Spectator::Expression(T)) : Bool forall T
     actual.value % 2 == 0
   end
 end
