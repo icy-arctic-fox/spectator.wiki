@@ -455,7 +455,8 @@ end
 Instantiating a type like this should still be done with the `mock` (`new_mock`) method.
 However, this isn't required and isn't always possible.
 Instantiating the type normally (via `new` or other initializers) will produce an instance with mock and stub features.
-The drawback is that stubs may leak (violating isolation) between tests and defaults may not be applied.
+Keep in mind that the mock will revert to the default stubs between tests.
+In other words, the code defined in `inject_mock` is used everywhere, not just for the test context.
 
 ```crystal
 specify "creating a mocked type without `mock`" do
@@ -464,9 +465,9 @@ specify "creating a mocked type without `mock`" do
   inst.something
 end
 
-it "leaks stubs to other examples" do
+it "reverts to default stub for other examples" do
   inst = mock(MyStruct)
-  expect(inst.something).to eq(7) # Previous stub was leaked.
+  expect(inst.something).to eq(5) # Default stub used instead of original behavior.
 end
 ```
 
