@@ -22,6 +22,7 @@ For detailed information, please see the following docs:
 - [Null objects](Null-Objects)
 - [Anonymous Doubles](Anonymous-Doubles)
 - [Mock Modules](Mock-Modules)
+- [Injecting Mocks](Injecting-Mocks)
 
 Overview
 --------
