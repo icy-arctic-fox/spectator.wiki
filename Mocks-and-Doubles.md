@@ -21,6 +21,7 @@ For detailed information, please see the following docs:
 - [Expectations](Stub-Expectations)
 - [Null objects](Null-Objects)
 - [Anonymous Doubles](Anonymous-Doubles)
+- [Mock Modules](Mock-Modules)
 
 Overview
 --------
