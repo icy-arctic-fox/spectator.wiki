@@ -32,6 +32,8 @@ Choose one of the sections below to get started.
   - [Expectations](Stub-Expectations)
   - [Null objects](Null-Objects)
   - [Anonymous Doubles](Anonymous-Doubles)
+  - [Mock Modules](Mock-Modules)
+  - [Injecting Mocks](Injecting-Mocks)
 - [Concise Syntax](Concise-Syntax)
 - [Command Line Usage](Command-Line-Usage)
 - [Configuration](Configuration)
