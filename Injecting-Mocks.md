@@ -7,7 +7,7 @@ Two examples of when this could be used are:
 
 Warning: This approach is *not recommended*.
 Injecting mock functionality into a type alters its behavior.
-The may behave different between test and non-test code.
+It may behave differently between test and non-test code.
 Regular mocks and doubles should be used whenever possible.
 Especially avoid using this on foundational Crystal types such as String, Int32, and Array.
 It may cause unexpected behavior and stack overflows.
