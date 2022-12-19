@@ -73,7 +73,7 @@ end
 
 **Note:** `extend self` does not expose the methods as class methods in macros.
 Spectator is unable to see these methods.
-Alternatively use the `self.` prefix or define default stubs for the methods.
+Use the `self.` prefix or define default stubs for the methods.
 
 ```crystal
 module MyFileUtils
@@ -110,8 +110,8 @@ mock MyFileUtils
 
 it "does something" do
   mock = mock(MyFileUtils)
-  mock.rm_rf     # Compiler error, #rm_rf takes an argument.
   mock.undefined # Compiler error, #undefined doesn't exist in MyFileUtils.
+  mock.rm_rf     # Compiler error, #rm_rf takes an argument.
 end
 ```
 
@@ -164,7 +164,7 @@ specify do
 end
 ```
 
-The block syntax allow lazily-evaluated responses and more complex expressions.
+The block syntax allows for lazily-evaluated responses and more complex expressions.
 
 ```crystal
 module Runnable
@@ -206,7 +206,7 @@ Two examples of when this could be used are:
 
 Warning: This approach is *not recommended*.
 Injecting mock functionality into a type alters its behavior.
-The may behave different between test and non-test code.
+It may behave differently between test and non-test code.
 Regular mocks and doubles should be used whenever possible.
 
 To add mocking to an existing module, use `inject_mock`.
@@ -241,3 +241,4 @@ end
 
 After creating the mock, it behaves the same as normal mocks.
 `allow`, `receive`, `expect`, and `have_received` can all be used as expected.
+Calling `mock`, `new_mock`, or `class_mock` is unnecessary.
