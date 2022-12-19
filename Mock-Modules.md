@@ -168,7 +168,7 @@ The block syntax allows for lazily-evaluated responses and more complex expressi
 
 ```crystal
 module Runnable
-  abstract def command
+  abstract def command : String
 
   def run_one
     "Running #{command}"
