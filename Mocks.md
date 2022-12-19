@@ -3,7 +3,7 @@ They can be used when there's a type restriction.
 All methods of a mocked type can be replaced, redefined, and changed.
 Mocks can be used on classes (abstract and concrete) and abstract structs.
 Concrete structs cannot be mocked (see [Injecting Mocks](Injecting-Mocks) for an alternative).
-Modules cannot be mocked at this time, but the ability may be added in the future.
+For mocking modules, see [Mock Modules](Mock-Modules).
 
 **Note:** This documentation describes the syntax introduced in Spectator v0.11
 
