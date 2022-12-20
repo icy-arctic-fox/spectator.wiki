@@ -27,3 +27,23 @@ expect { raise "oops" }.to raise_error(/oops/)
 
 Please note that some niceties of Spectator aren't available with the should syntax.
 The primary being [expression labels](Expression-Labels).
+
+## Type Casting
+
+The actual value can be cast when using specific matchers.
+This can strip types from a union if the expectation is satisfied.
+
+```crystal
+value = 42.as(Int32 | String | Symbol)
+typeof(value) # => (Int32 | String | Symbol)
+integer = value.should be_a(Int32) # Reduces the type of `integer` to just `Int32`.
+typeof(integer) # => Int32
+
+integer = value.should_not be_a(String) # Strips `String` from the type.
+typeof(integer) # => (Int32 | Symbol)
+
+value = 42.as(Int32?)
+typeof(value) # => (Int32 | Nil)
+integer = value.should_not be_nil # Strips nil from the type.
+typeof(integer) # => Int32
+```
